@@ -54,6 +54,7 @@ function renderConcurrency() {
   document.getElementById('concMeta').innerHTML = `<strong>List RAM:</strong> ~${n * 8 + 56} bytes upfront · <strong>Generator RAM:</strong> ~208 bytes constant (O(1)) · <strong>Async Waves:</strong> ${waves} waves (${wLimit} concurrent tasks/wave).`;
 }
 
+const REPO = 'https://github.com/amirthaganeshp/python-fundamentals/tree/main';
 const MODS = [
   ['00_python_basics', 'Types, functions, loops, script_template.py'],
   ['01_data_structures', 'Counter, defaultdict, deque, bisect'],
@@ -64,7 +65,7 @@ const MODS = [
   ['06_concurrency_and_async', 'ThreadPoolExecutor & asyncio.Semaphore'],
   ['07_algorithms_and_testing', 'Kahn Topo Sort, Merge Intervals, Binary Search'],
 ];
-document.getElementById('modGrid').innerHTML = MODS.map(([m, d]) => `<div class="card"><strong>${m}</strong><span>${d}</span></div>`).join('');
+document.getElementById('modGrid').innerHTML = MODS.map(([m, d]) => `<a class="card" href="${REPO}/${m}" target="_blank" rel="noopener"><strong>${m} ↗</strong><span>${d}</span></a>`).join('');
 
 document.getElementById('colInput').addEventListener('input', renderCollections);
 document.getElementById('bisectTarget').addEventListener('input', renderCollections);
