@@ -2,6 +2,8 @@
 
 Structured, standard-library-first Python modules and `pytest` suites covering core engineering patterns used across data pipelines, APIs, and ML tooling.
 
+**Live Interactive Visual Lab:** https://amirthaganeshp.github.io/python-fundamentals/
+
 ## Modules
 
 | Module | Topics Covered | Code | Tests |
