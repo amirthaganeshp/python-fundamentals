@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python Fundamentals Visual Lab</title>
-  <meta name="description" content="Interactive explorer for Python objects, collections (Counter, deque, bisect), frozen dataclasses, generators, decorators, asyncio semaphore concurrency, and algorithms.">
+  <title>Python Fundamentals — Visual Lab &amp; Guides</title>
+  <meta name="description" content="Interactive visual playground and segmented Markdown guides covering Python reference semantics, collections, dataclasses/slots, generators, @retry, typing Result, concurrency & algorithms.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -17,7 +17,7 @@
       <div class="brand-group">
         <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
         <span class="sep">/</span>
-        <span class="brand-title">Python Fundamentals Lab</span>
+        <span class="brand-title">Python Fundamentals Visual Lab</span>
       </div>
       <div class="top-actions">
         <a class="btn-outline" href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">GitHub Repo →</a>
@@ -28,57 +28,136 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">8-Module Standard-Library Curriculum · Interactive Playground</p>
+      <p class="eyebrow">8-Module Standard-Library Visual Curriculum · Interactive Lab + Markdown Guides</p>
       <h1>Python Fundamentals Visually Explained</h1>
       <p class="lead">
-        Explore mutable vs immutable types, <code>collections</code> (<code>Counter</code>, <code>deque</code>, <code>bisect</code>), generators vs lists memory, <code>@retry</code> backoff, and bounded <code>asyncio</code> concurrency alongside all 8 tested modules.
+        Visual mental models for <strong>Pass-by-Object-Reference</strong>, <strong>Collections &amp; Binary Search</strong>, <strong><code>@dataclass(slots=True)</code> RAM</strong>, <strong><code>yield</code> Generators &amp; <code>@retry</code></strong>, <strong><code>Result[T, E]</code> Validation</strong>, <strong><code>asyncio.Semaphore</code> Lanes</strong>, and <strong>Interval Merge / DAG Order</strong>—backed by 17 segmented Markdown guides.
       </p>
+      <div class="chap-pills">
+        <a href="#ch0">0. Types &amp; References</a>
+        <a href="#ch1">1. Collections &amp; Bisect</a>
+        <a href="#ch2">2. OOP Slots RAM</a>
+        <a href="#ch3">3. Retry &amp; Async Waves</a>
+        <a href="#ch4">4. Result &amp; Intervals</a>
+        <a href="#chMods">All 8 Markdown Guides</a>
+      </div>
     </section>
 
-    <section class="panel">
+    <section id="ch0" class="section panel">
       <div class="sec-head row-between">
         <div>
-          <h2>0. Python Type &amp; Memory Anatomy</h2>
-          <p>Filter core types by mutability to understand pass-by-object-reference, hashing, and slots memory layout.</p>
+          <h2>0. Python Type Anatomy &amp; Object Reference Simulator</h2>
+          <p>Python passes object references. Compare <code>b = a</code> aliasing vs <code>a.copy()</code> vs immutable rebinding, and filter core types below.</p>
         </div>
         <div id="mutTabs" class="seg-buttons"></div>
       </div>
+      <div class="inline-controls">
+        <span>Binding Mode:</span>
+        <select id="refMode">
+          <option value="alias" selected>Mutable Aliasing: b = a; b.append(4)</option>
+          <option value="copy">Shallow Copy: b = a.copy(); b.append(4)</option>
+          <option value="immut">Immutable Rebind: x = 10; y = x; y += 1</option>
+        </select>
+      </div>
+      <div id="refChart" class="chart-wrap" style="margin-bottom:10px;"></div>
       <div id="typeGrid" class="card-grid"></div>
     </section>
 
-    <section class="section two-col">
+    <section id="ch1" class="section two-col">
       <div class="panel">
         <div class="sec-head">
-          <h2>1. Collections Playground: Counter, Order-Preserving Dedup &amp; Bisect</h2>
-          <p>Edit comma-separated items and a target key to see live counts, deduplication, sliding <code>deque(maxlen=4)</code>, and <code>bisect_left</code>.</p>
+          <h2>1. Collections: Dedup, Counter, Deque &amp; Bisect</h2>
+          <p>Edit comma-separated numbers and range `[low, high]` to inspect `O(1)` deque window &amp; `O(log n)` `bisect_left`/`right`.</p>
         </div>
         <div class="inline-controls">
-          <input id="colInput" type="text" value="5, 12, 5, 19, 27, 12, 34" style="min-width:220px;" aria-label="Items">
-          <input id="bisectTarget" type="number" value="15" aria-label="Bisect key">
+          <input id="colInput" type="text" value="5, 12, 5, 19, 27, 12, 34" style="min-width:210px;" aria-label="Items">
+          <label>Target: <input id="bisectTarget" type="number" value="15" style="width:72px;"></label>
         </div>
         <div id="colStage" class="stage"></div>
       </div>
 
-      <div class="panel">
+      <div id="ch2" class="panel">
         <div class="sec-head">
-          <h2>2. Generator vs Eager List Memory &amp; Concurrency Lane Simulator</h2>
-          <p>Compare O(n) RAM lists vs O(1) lazy generators and simulate bounded <code>asyncio.Semaphore(limit)</code> batches.</p>
+          <h2>2. OOP Memory (`__dict__` Class vs `@dataclass(slots=True)`)</h2>
+          <p>Eliminating per-instance `__dict__` cuts memory dramatically across 1,000–100,000 records (`02_oop_and_dataclasses`).</p>
         </div>
         <div class="inline-controls">
-          <span>Batch Items: <strong id="genNVal">10</strong></span>
-          <input id="genNInput" type="range" min="4" max="24" step="2" value="10">
-          <span>Max Workers: <strong id="semVal">3</strong></span>
-          <input id="semInput" type="range" min="1" max="6" step="1" value="3">
+          <span>Instances (N): <strong id="slotNVal">10,000</strong></span>
+          <input id="slotN" type="range" min="1000" max="100000" step="1000" value="10000">
+        </div>
+        <div id="slotChart" class="chart-wrap"></div>
+        <div id="slotMeta" class="stage" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <section id="ch3" class="section two-col">
+      <div class="panel">
+        <div class="sec-head">
+          <h2>3A. `@retry` Decorator Execution &amp; Failure Recovery</h2>
+          <p>See how `@retry(max_attempts, exceptions)` retries transient errors before succeeding or re-raising `last_err`.</p>
+        </div>
+        <div class="inline-controls">
+          <label>max_attempts: <strong id="retMaxVal">3</strong> <input id="retMax" type="range" min="1" max="5" step="1" value="3"></label>
+          <label>Fails before OK: <strong id="retFailVal">2</strong> <input id="retFail" type="range" min="0" max="5" step="1" value="2"></label>
+        </div>
+        <div id="retChart" class="chart-wrap"></div>
+        <div id="retMeta" class="stage" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>3B. Generator `O(1)` RAM &amp; `asyncio.Semaphore` Waves</h2>
+          <p>Compare `O(n)` list RAM vs `O(1)` `yield` and visualize bounded `Semaphore(limit)` concurrent execution lanes.</p>
+        </div>
+        <div class="inline-controls">
+          <span>Tasks (N): <strong id="genNVal">10</strong> <input id="genNInput" type="range" min="4" max="24" step="2" value="10"></span>
+          <span>Semaphore Limit: <strong id="semVal">3</strong> <input id="semInput" type="range" min="1" max="6" step="1" value="3"></span>
         </div>
         <div id="concChart" class="chart-wrap"></div>
         <div id="concMeta" class="stage" style="margin-top:8px;"></div>
       </div>
     </section>
 
-    <section class="section panel">
+    <section id="ch4" class="section two-col">
+      <div class="panel">
+        <div class="sec-head">
+          <h2>4A. Static Typing `Result[T, E]` Boundary Guard</h2>
+          <p>Test how `parse_job_record` rejects `True` booleans (`bool` is a subclass of `int`!), empty IDs (`SchemaError`), and invalid statuses.</p>
+        </div>
+        <div class="inline-controls">
+          <input id="resId" type="text" value="etl-42" placeholder="job_id" style="width:95px;">
+          <input id="resDur" type="text" value="180" placeholder="duration_ms" style="width:95px;">
+          <select id="resStat">
+            <option value="succeeded" selected>succeeded</option>
+            <option value="running">running</option>
+            <option value="failed">failed</option>
+            <option value="unknown">unknown (invalid)</option>
+          </select>
+        </div>
+        <div id="resOut" class="stage"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>4B. Overlapping Interval Merge Sweep (`07_algorithms_and_testing`)</h2>
+          <p>Select interval sets to visualize sorting by start and merging `[start, end]` spans in `O(n log n)`.</p>
+        </div>
+        <div class="inline-controls">
+          <select id="ivPreset">
+            <option value="1-3,2-6,8-10,9-12" selected>[1,3], [2,6], [8,10], [9,12] (2 clusters)</option>
+            <option value="1-10,2-3,4-7,9-14">[1,10], [2,3], [4,7], [9,14] (1 mega-span)</option>
+            <option value="1-2,4-5,7-9">[1,2], [4,5], [7,9] (disjoint)</option>
+          </select>
+        </div>
+        <div id="ivChart" class="chart-wrap"></div>
+        <div id="ivMeta" class="stage" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <section id="chMods" class="section panel">
       <div class="sec-head">
-        <h2>3. All 8 Curriculum Modules (From Basics to Async &amp; Algorithms)</h2>
-        <p>Click any module to inspect its primary pattern and CLI verification file.</p>
+        <h2>5. All 8 Python Visual Modules (Segmented `.md` Guides + Tested Code)</h2>
+        <p>Click any folder card below to open its visual Markdown tutorials, tested `.py` modules, and `pytest` suites on GitHub.</p>
       </div>
       <div id="modGrid" class="card-grid"></div>
     </section>
@@ -87,6 +166,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">python-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261215" defer></script>
 </body>
 </html>
