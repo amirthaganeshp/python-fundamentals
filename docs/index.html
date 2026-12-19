@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python Fundamentals — Visual Lab &amp; Guides</title>
-  <meta name="description" content="Interactive visual playground and segmented Markdown guides covering Python reference semantics, collections, dataclasses/slots, generators, @retry, typing Result, concurrency & algorithms.">
+  <title>Python Fundamentals — Complete 3-Part Curriculum &amp; Visual Lab</title>
+  <meta name="description" content="Structured Python curriculum covering Part I (Fundamentals, 7 Operator Types, Data Types, Conditionals, Loops, 7 Function Types), Part II (Strings, Lists, Tuples, Dicts, Sets, Arrays), Part III (OOP 4 Pillars, Exceptions, File Handling, SQLite, MongoDB, MySQL, Packages, Modules, DSA Libs & GUI), plus live interactive simulators.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215">
+  <link rel="stylesheet" href="style.css?v=20261218">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -28,25 +28,38 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">8-Module Standard-Library Visual Curriculum · Interactive Lab + Markdown Guides</p>
-      <h1>Python Fundamentals Visually Explained</h1>
+      <p class="eyebrow">Part I: Fundamentals · Part II: Data Structures · Part III: OOP, Databases, DSA Libs &amp; GUI</p>
+      <h1>Python Fundamentals &amp; Subtypes Visually Explained</h1>
       <p class="lead">
-        Visual mental models for <strong>Pass-by-Object-Reference</strong>, <strong>Collections &amp; Binary Search</strong>, <strong><code>@dataclass(slots=True)</code> RAM</strong>, <strong><code>yield</code> Generators &amp; <code>@retry</code></strong>, <strong><code>Result[T, E]</code> Validation</strong>, <strong><code>asyncio.Semaphore</code> Lanes</strong>, and <strong>Interval Merge / DAG Order</strong>—backed by 17 segmented Markdown guides.
+        Complete structured roadmap across <strong>Python Basics</strong> (every subtype of Operators, Data Types, Conditionals, Loops &amp; Functions), <strong>Data Structures</strong> (Strings, Lists, Tuples, Dicts, Sets &amp; Arrays), and <strong>Ecosystem Engineering</strong> (OOP 4 Pillars, Exceptions, Files, SQLite/MongoDB/MySQL, Packages, DSA Libraries &amp; GUI)—plus interactive visual simulators.
       </p>
       <div class="chap-pills">
-        <a href="#ch0">0. Types &amp; References</a>
-        <a href="#ch1">1. Collections &amp; Bisect</a>
-        <a href="#ch2">2. OOP Slots RAM</a>
-        <a href="#ch3">3. Retry &amp; Async Waves</a>
-        <a href="#ch4">4. Result &amp; Intervals</a>
-        <a href="#chMods">All 8 Markdown Guides</a>
+        <a href="#chSyllabus">0. 3-Part Topic &amp; Subtype Explorer</a>
+        <a href="#ch0">1. Types &amp; Object References</a>
+        <a href="#ch1">2. Collections &amp; Bisect</a>
+        <a href="#ch2">3. OOP Slots RAM</a>
+        <a href="#ch3">4. Retry &amp; Async Waves</a>
+        <a href="#ch4">5. Result &amp; Intervals</a>
+        <a href="#chMods">6. All 9 Markdown Modules</a>
       </div>
+    </section>
+
+    <section id="chSyllabus" class="section panel">
+      <div class="sec-head row-between">
+        <div>
+          <h2>0. Interactive 3-Part Python Syllabus &amp; Concept Subtypes Explorer</h2>
+          <p>Choose a curriculum section, click any topic to see every subtype explained clearly alongside a runnable Python snippet.</p>
+        </div>
+        <div id="sylPartTabs" class="seg-buttons"></div>
+      </div>
+      <div id="sylTopicTabs" class="seg-buttons"></div>
+      <div id="sylDetail" class="stage"></div>
     </section>
 
     <section id="ch0" class="section panel">
       <div class="sec-head row-between">
         <div>
-          <h2>0. Python Type Anatomy &amp; Object Reference Simulator</h2>
+          <h2>1. Python Type Mutability &amp; Pass-by-Object-Reference Simulator</h2>
           <p>Python passes object references. Compare <code>b = a</code> aliasing vs <code>a.copy()</code> vs immutable rebinding, and filter core types below.</p>
         </div>
         <div id="mutTabs" class="seg-buttons"></div>
@@ -66,8 +79,8 @@
     <section id="ch1" class="section two-col">
       <div class="panel">
         <div class="sec-head">
-          <h2>1. Collections: Dedup, Counter, Deque &amp; Bisect</h2>
-          <p>Edit comma-separated numbers and range `[low, high]` to inspect `O(1)` deque window &amp; `O(log n)` `bisect_left`/`right`.</p>
+          <h2>2A. Collections: Dedup, Counter, Deque &amp; Bisect</h2>
+          <p>Edit comma-separated numbers to inspect <code>O(1)</code> deque window &amp; <code>O(log n)</code> <code>bisect_left</code>.</p>
         </div>
         <div class="inline-controls">
           <input id="colInput" type="text" value="5, 12, 5, 19, 27, 12, 34" style="min-width:210px;" aria-label="Items">
@@ -78,8 +91,8 @@
 
       <div id="ch2" class="panel">
         <div class="sec-head">
-          <h2>2. OOP Memory (`__dict__` Class vs `@dataclass(slots=True)`)</h2>
-          <p>Eliminating per-instance `__dict__` cuts memory dramatically across 1,000–100,000 records (`02_oop_and_dataclasses`).</p>
+          <h2>2B. OOP Memory (<code>__dict__</code> Class vs <code>@dataclass(slots=True)</code>)</h2>
+          <p>Eliminating per-instance <code>__dict__</code> cuts memory dramatically across 1,000–100,000 records.</p>
         </div>
         <div class="inline-controls">
           <span>Instances (N): <strong id="slotNVal">10,000</strong></span>
@@ -93,8 +106,8 @@
     <section id="ch3" class="section two-col">
       <div class="panel">
         <div class="sec-head">
-          <h2>3A. `@retry` Decorator Execution &amp; Failure Recovery</h2>
-          <p>See how `@retry(max_attempts, exceptions)` retries transient errors before succeeding or re-raising `last_err`.</p>
+          <h2>3A. <code>@retry</code> Decorator Execution &amp; Failure Recovery</h2>
+          <p>See how <code>@retry(max_attempts, exceptions)</code> retries transient errors before succeeding or re-raising <code>last_err</code>.</p>
         </div>
         <div class="inline-controls">
           <label>max_attempts: <strong id="retMaxVal">3</strong> <input id="retMax" type="range" min="1" max="5" step="1" value="3"></label>
@@ -106,8 +119,8 @@
 
       <div class="panel">
         <div class="sec-head">
-          <h2>3B. Generator `O(1)` RAM &amp; `asyncio.Semaphore` Waves</h2>
-          <p>Compare `O(n)` list RAM vs `O(1)` `yield` and visualize bounded `Semaphore(limit)` concurrent execution lanes.</p>
+          <h2>3B. Generator <code>O(1)</code> RAM &amp; <code>asyncio.Semaphore</code> Waves</h2>
+          <p>Compare <code>O(n)</code> list RAM vs <code>O(1)</code> <code>yield</code> and visualize bounded <code>Semaphore(limit)</code> lanes.</p>
         </div>
         <div class="inline-controls">
           <span>Tasks (N): <strong id="genNVal">10</strong> <input id="genNInput" type="range" min="4" max="24" step="2" value="10"></span>
@@ -121,8 +134,8 @@
     <section id="ch4" class="section two-col">
       <div class="panel">
         <div class="sec-head">
-          <h2>4A. Static Typing `Result[T, E]` Boundary Guard</h2>
-          <p>Test how `parse_job_record` rejects `True` booleans (`bool` is a subclass of `int`!), empty IDs (`SchemaError`), and invalid statuses.</p>
+          <h2>4A. Static Typing <code>Result[T, E]</code> Boundary Guard</h2>
+          <p>Test how <code>parse_job_record</code> rejects <code>True</code> booleans, empty IDs (<code>SchemaError</code>), and invalid statuses.</p>
         </div>
         <div class="inline-controls">
           <input id="resId" type="text" value="etl-42" placeholder="job_id" style="width:95px;">
@@ -139,8 +152,8 @@
 
       <div class="panel">
         <div class="sec-head">
-          <h2>4B. Overlapping Interval Merge Sweep (`07_algorithms_and_testing`)</h2>
-          <p>Select interval sets to visualize sorting by start and merging `[start, end]` spans in `O(n log n)`.</p>
+          <h2>4B. Overlapping Interval Merge Sweep (<code>07_algorithms_and_testing</code>)</h2>
+          <p>Visualize sorting by start and merging <code>[start, end]</code> spans in <code>O(n log n)</code>.</p>
         </div>
         <div class="inline-controls">
           <select id="ivPreset">
@@ -156,8 +169,8 @@
 
     <section id="chMods" class="section panel">
       <div class="sec-head">
-        <h2>5. All 8 Python Visual Modules (Segmented `.md` Guides + Tested Code)</h2>
-        <p>Click any folder card below to open its visual Markdown tutorials, tested `.py` modules, and `pytest` suites on GitHub.</p>
+        <h2>5. All 9 Python Curriculum Modules (Segmented <code>.md</code> Guides + Tested Code)</h2>
+        <p>Click any folder card to open its visual Markdown handbooks, tested <code>.py</code> modules, and <code>pytest</code> suites on GitHub.</p>
       </div>
       <div id="modGrid" class="card-grid"></div>
     </section>
@@ -166,6 +179,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">python-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261215" defer></script>
+  <script src="app.js?v=20261218" defer></script>
 </body>
 </html>
