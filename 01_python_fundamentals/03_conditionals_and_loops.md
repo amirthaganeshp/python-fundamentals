@@ -91,3 +91,13 @@ for num in [2, 4, 6]:
 else:
     print("5 was never found!")  # Runs because break never happened!
 ```
+
+### D. How Loops Work Under the Hood: `iter()` & `next()`
+Every `for` loop calls `iter(...)` to get a bookmark cursor, then calls `next(...)` repeatedly until `StopIteration`:
+```python
+belt = iter(["🍎 Apple", "🍌 Banana", "🍪 Cookie"])
+print(next(belt))   # Output: 🍎 Apple
+print(next(belt))   # Output: 🍌 Banana
+print(next(belt))   # Output: 🍪 Cookie
+# next(belt) now raises StopIteration — loop stops cleanly!
+```

@@ -37,8 +37,12 @@ def test_chapter2_data_structures() -> None:
 
 def test_chapter3_oop_errors_and_files(tmp_path: Path) -> None:
     ch3 = _load("03_oop_errors_and_files/examples.py", "ch3")
-    dog = ch3.Dog("Buddy")
-    assert dog.speak() == "Buddy says Woof!"
+    drill = ch3.Product("Cordless Drill", 100)
+    ebook = ch3.DigitalProduct("Python Guide", 25, 15)
+    ch3.Product.set_tax_rate(0.06)
+    assert ch3.Product.is_valid_price(100) is True
+    assert str(drill) == "Cordless Drill: $106.00"
+    assert str(ebook) == "Python Guide: $25.00"
     assert ch3.safe_divide(10, 2) == 5.0
     assert ch3.safe_divide(10, 0) is None
     assert ch3.write_and_read_note(tmp_path, "diary.txt", "Hello Python!") == "Hello Python!"

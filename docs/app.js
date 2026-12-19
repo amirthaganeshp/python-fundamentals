@@ -175,31 +175,57 @@ function renderDataTypes() {
   }).join('');
 }
 
-// --- 3A. Conditionals: Forked Roads ---
+// --- 3A. Conditionals: Forked Roads (if/elif/else & match-case) ---
+let roadMode = 'if';
 function renderRoad() {
-  const s = Number(document.getElementById('roadScore').value);
-  document.getElementById('roadScoreVal').textContent = String(s);
-  const pathA = s >= 90, pathB = s >= 70 && s < 90, pathC = s < 70;
+  document.getElementById('roadIfBtn').classList.toggle('active', roadMode === 'if');
+  document.getElementById('roadMatchBtn').classList.toggle('active', roadMode === 'match');
+  document.getElementById('roadScoreWrap').style.display = roadMode === 'if' ? '' : 'none';
+  document.getElementById('roadCmdWrap').style.display = roadMode === 'match' ? '' : 'none';
   const col = (on) => (on ? 'var(--accent-2)' : 'rgba(148,163,184,0.28)');
-  document.getElementById('roadSvg').innerHTML = `<svg viewBox="0 0 430 165">
-    <rect x="10" y="64" width="95" height="38" rx="8" fill="rgba(56,189,248,0.16)" stroke="var(--accent)"/><text x="57" y="87" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="800">score = ${s}</text>
-    <path d="M105 83 L165 30 L260 30" fill="none" stroke="${col(pathA)}" stroke-width="${pathA ? 3.5 : 1.8}"/>
-    <path d="M105 83 L260 83" fill="none" stroke="${col(pathB)}" stroke-width="${pathB ? 3.5 : 1.8}"/>
-    <path d="M105 83 L165 135 L260 135" fill="none" stroke="${col(pathC)}" stroke-width="${pathC ? 3.5 : 1.8}"/>
-    <rect x="260" y="12" width="160" height="34" rx="7" fill="${pathA ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathA)}"/><text x="340" y="33" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">if ≥90: Gold Trophy A</text>
-    <rect x="260" y="65" width="160" height="34" rx="7" fill="${pathB ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathB)}"/><text x="340" y="86" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">elif ≥70: Silver Star B</text>
-    <rect x="260" y="118" width="160" height="34" rx="7" fill="${pathC ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathC)}"/><text x="340" y="139" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">else: Keep Practicing!</text>
-  </svg>`;
-  document.getElementById('roadCode').textContent = `if score >= 90:\n    badge = "Gold Trophy A"   ${pathA ? '# <-- Took this road!' : ''}\nelif score >= 70:\n    badge = "Silver Star B"   ${pathB ? '# <-- Took this road!' : ''}\nelse:\n    badge = "Keep Practicing!" ${pathC ? '# <-- Took this road!' : ''}`;
-}
 
-// --- 3B. Loops: Conveyor Belt (for vs while + Examples) ---
+  if (roadMode === 'if') {
+    const s = Number(document.getElementById('roadScore').value);
+    document.getElementById('roadScoreVal').textContent = String(s);
+    const pathA = s >= 90, pathB = s >= 70 && s < 90, pathC = s < 70;
+    document.getElementById('roadSvg').innerHTML = `<svg viewBox="0 0 430 165">
+      <rect x="10" y="64" width="95" height="38" rx="8" fill="rgba(56,189,248,0.16)" stroke="var(--accent)"/><text x="57" y="87" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="800">score = ${s}</text>
+      <path d="M105 83 L165 30 L260 30" fill="none" stroke="${col(pathA)}" stroke-width="${pathA ? 3.5 : 1.8}"/>
+      <path d="M105 83 L260 83" fill="none" stroke="${col(pathB)}" stroke-width="${pathB ? 3.5 : 1.8}"/>
+      <path d="M105 83 L165 135 L260 135" fill="none" stroke="${col(pathC)}" stroke-width="${pathC ? 3.5 : 1.8}"/>
+      <rect x="260" y="12" width="160" height="34" rx="7" fill="${pathA ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathA)}"/><text x="340" y="33" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">if ≥90: Gold Trophy A</text>
+      <rect x="260" y="65" width="160" height="34" rx="7" fill="${pathB ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathB)}"/><text x="340" y="86" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">elif ≥70: Silver Star B</text>
+      <rect x="260" y="118" width="160" height="34" rx="7" fill="${pathC ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathC)}"/><text x="340" y="139" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">else: Keep Practicing!</text>
+    </svg>`;
+    document.getElementById('roadCode').textContent = `score = ${s}\nif score >= 90:\n    badge = "Gold Trophy A"   ${pathA ? '# <-- Took this road!' : ''}\nelif score >= 70:\n    badge = "Silver Star B"   ${pathB ? '# <-- Took this road!' : ''}\nelse:\n    badge = "Keep Practicing!" ${pathC ? '# <-- Took this road!' : ''}`;
+  } else {
+    const cmd = document.getElementById('roadMatchCmd').value;
+    const m1 = cmd === 'jump', m2 = cmd === 'duck', m3 = cmd === 'wait';
+    document.getElementById('roadSvg').innerHTML = `<svg viewBox="0 0 430 165">
+      <rect x="10" y="64" width="102" height="38" rx="8" fill="rgba(56,189,248,0.16)" stroke="var(--accent)"/><text x="61" y="87" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="800">cmd="${cmd}"</text>
+      <path d="M112 83 L165 30 L255 30" fill="none" stroke="${col(m1)}" stroke-width="${m1 ? 3.5 : 1.8}"/>
+      <path d="M112 83 L255 83" fill="none" stroke="${col(m2)}" stroke-width="${m2 ? 3.5 : 1.8}"/>
+      <path d="M112 83 L165 135 L255 135" fill="none" stroke="${col(m3)}" stroke-width="${m3 ? 3.5 : 1.8}"/>
+      <rect x="255" y="12" width="165" height="34" rx="7" fill="${m1 ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(m1)}"/><text x="337" y="33" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">case "jump": Leap! 🦘</text>
+      <rect x="255" y="65" width="165" height="34" rx="7" fill="${m2 ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(m2)}"/><text x="337" y="86" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">case "duck": Slide! 🦆</text>
+      <rect x="255" y="118" width="165" height="34" rx="7" fill="${m3 ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(m3)}"/><text x="337" y="139" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">case _: Stand still 🧍</text>
+    </svg>`;
+    document.getElementById('roadCode').textContent = `command = "${cmd}"\nmatch command:\n    case "jump": action = "Leap!"         ${m1 ? '# <-- Matched!' : ''}\n    case "duck": action = "Slide!"        ${m2 ? '# <-- Matched!' : ''}\n    case _:      action = "Stand still"   ${m3 ? '# <-- Wildcard!' : ''}`;
+  }
+}
+document.getElementById('roadIfBtn').addEventListener('click', () => { roadMode = 'if'; renderRoad(); });
+document.getElementById('roadMatchBtn').addEventListener('click', () => { roadMode = 'match'; renderRoad(); });
+document.getElementById('roadMatchCmd').addEventListener('change', renderRoad);
+
+// --- 3B. Loops: for vs while vs iter() & next() ---
 const BELT = ['🍎 Apple', '🥦 Broccoli', '🍌 Banana', '🍪 Cookie', '🍇 Grapes'];
-let loopMode = 'for', beltIdx = 0, skipBroccoli = true, whileBat = 3;
+let loopMode = 'for', beltIdx = 0, skipBroccoli = true, whileBat = 3, iterStep = 0;
 function renderLoop() {
   document.getElementById('loopForBtn').classList.toggle('active', loopMode === 'for');
   document.getElementById('loopWhileBtn').classList.toggle('active', loopMode === 'while');
+  document.getElementById('loopIterBtn').classList.toggle('active', loopMode === 'iter');
   const skipBtn = document.getElementById('loopSkip');
+  skipBtn.style.display = loopMode === 'for' ? '' : 'none';
   skipBtn.classList.toggle('active', skipBroccoli);
   skipBtn.textContent = `Skip Broccoli: ${skipBroccoli ? 'ON' : 'OFF'}`;
 
@@ -221,7 +247,7 @@ function renderLoop() {
         ? `At <b>${cur}</b>: Hit <code>break</code>! Stops before Grapes.`
         : `Scanner picked up <b>${cur}</b> (Step ${beltIdx + 1} of 5).`;
     document.getElementById('loopCode').textContent = `snacks = ["Apple", "Broccoli", "Banana", "Cookie", "Grapes"]\nfor item in snacks:\n${skipBroccoli ? '    if item == "Broccoli": continue   # Skip!\n' : ''}    if item == "Cookie": break        # Stop!\n    print("Kept:", item)              # Now at: ${cur}`;
-  } else {
+  } else if (loopMode === 'while') {
     const bars = [3, 2, 1, 0].map((b, i) => {
       const x = 22 + i * 98, on = b === whileBat;
       return `<rect x="${x}" y="28" width="84" height="62" rx="8" fill="${on ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${b === 0 ? '#f472b6' : on ? 'var(--accent-2)' : 'var(--border)'}" stroke-width="${on ? 2.4 : 1.2}"/>
@@ -231,19 +257,36 @@ function renderLoop() {
     document.getElementById('loopSvg').innerHTML = `<svg viewBox="0 0 430 112">${bars}</svg>`;
     document.getElementById('loopNote').innerHTML = whileBat > 0
       ? `<code>while battery > 0</code> is <b>True</b> (<code>battery=${whileBat}</code>) → Robot runs and drains 1 bar!`
-      : `<code>while battery > 0</code> became <b>False</b> (` + '`0 > 0`' + ` is False) → Loop exits cleanly!`;
+      : `<code>while battery > 0</code> became <b>False</b> (<code>0 &gt; 0</code> is False) → Loop exits cleanly!`;
     document.getElementById('loopCode').textContent = `battery = 3\nwhile battery > 0:              # Currently battery=${whileBat}\n    print("Robot moving...")\n    battery -= 1                # Stops when battery hits 0!\nprint("Done!")`;
+  } else {
+    const items = ['🍎 Apple', '🍌 Banana', '🍪 Cookie'];
+    const cards = items.map((it, i) => {
+      const x = 24 + i * 130, done = i < iterStep, cur = i === iterStep - 1;
+      return `<rect x="${x}" y="30" width="112" height="58" rx="8" fill="${cur ? 'rgba(56,189,248,0.22)' : 'var(--surface-2)'}" stroke="${cur ? 'var(--accent)' : done ? 'var(--accent-2)' : 'var(--border)'}" stroke-width="${cur ? 2.4 : 1.2}"/>
+        <text x="${x + 56}" y="56" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">${it}</text>
+        <text x="${x + 56}" y="75" text-anchor="middle" fill="${cur ? 'var(--accent)' : done ? 'var(--accent-2)' : 'var(--muted)'}" font-size="9.5">${cur ? '← next(it) returned!' : done ? 'consumed' : 'waiting'}</text>`;
+    }).join('');
+    document.getElementById('loopSvg').innerHTML = `<svg viewBox="0 0 430 112">${cards}</svg>`;
+    document.getElementById('loopNote').innerHTML = iterStep === 0
+      ? `<code>it = iter(snacks)</code> sets the bookmark at the start. Click <b>▶ Next Step</b> to call <code>next(it)</code>!`
+      : iterStep <= 3
+        ? `Call #${iterStep}: <code>next(it)</code> handed out <b>${items[iterStep - 1]}</b> and moved the bookmark forward.`
+        : `Call #4: End of tray → Python raises <code>StopIteration</code> so a <code>for</code> loop knows to stop!`;
+    document.getElementById('loopCode').textContent = `it = iter(["Apple", "Banana", "Cookie"])\n${iterStep >= 1 ? 'print(next(it))  # "Apple"\n' : ''}${iterStep >= 2 ? 'print(next(it))  # "Banana"\n' : ''}${iterStep >= 3 ? 'print(next(it))  # "Cookie"\n' : ''}${iterStep >= 4 ? '# next(it) -> raises StopIteration!' : '# Click Next Step to call next(it)!'}`;
   }
 }
 document.getElementById('loopForBtn').addEventListener('click', () => { loopMode = 'for'; renderLoop(); });
 document.getElementById('loopWhileBtn').addEventListener('click', () => { loopMode = 'while'; renderLoop(); });
+document.getElementById('loopIterBtn').addEventListener('click', () => { loopMode = 'iter'; renderLoop(); });
 document.getElementById('loopNext').addEventListener('click', () => {
   if (loopMode === 'for') beltIdx = beltIdx >= 3 ? 0 : beltIdx + 1;
-  else whileBat = whileBat <= 0 ? 3 : whileBat - 1;
+  else if (loopMode === 'while') whileBat = whileBat <= 0 ? 3 : whileBat - 1;
+  else iterStep = iterStep >= 4 ? 0 : iterStep + 1;
   renderLoop();
 });
 document.getElementById('loopSkip').addEventListener('click', () => { skipBroccoli = !skipBroccoli; renderLoop(); });
-document.getElementById('loopReset').addEventListener('click', () => { beltIdx = 0; whileBat = 3; renderLoop(); });
+document.getElementById('loopReset').addEventListener('click', () => { beltIdx = 0; whileBat = 3; iterStep = 0; renderLoop(); });
 
 // --- 4. Function Vending Machine (All 7 Function Types) ---
 const FN_TYPES = [
@@ -253,6 +296,7 @@ const FN_TYPES = [
   { id: 'rec', lbl: '4. Recursion' },
   { id: 'gen', lbl: '5. Generator (yield)' },
   { id: 'dec', lbl: '6. @Decorator' },
+  { id: 'comp', lbl: '7. List / Dict / Set Comprehensions' },
 ];
 let activeFn = 'def';
 function renderFn() {
@@ -287,6 +331,12 @@ function renderFn() {
     gearTitle = '@gift_wrap around make_juice';
     outputTxt = `⏰ Timer + ${emoji.repeat(cups)} Juice!`;
     code = `@log_time   # Gift-wraps make_juice without changing its body!\ndef make_juice():\n    return "${cups}x ${emoji} Juice"`;
+  } else if (activeFn === 'comp') {
+    const nums = Array.from({ length: cups + 2 }, (_, i) => i + 1);
+    const listOut = nums.filter((n) => n > 1).map((n) => n * 2);
+    gearTitle = '[n*2 for n in nums if n > 1]';
+    outputTxt = `List [${listOut.join(',')}] · Dict {n: n²} · Set {0,1}`;
+    code = `nums = [${nums.join(', ')}]\ndoubled = [n * 2 for n in nums if n > 1]  # List: [${listOut.join(', ')}]\nsquares = {n: n * n for n in nums}        # Dict: {1: 1, 2: 4, ...}\nmods    = {n % 2 for n in nums}           # Set:  {0, 1}`;
   }
 
   document.getElementById('fnSvg').innerHTML = `<svg viewBox="0 0 880 120">
@@ -383,20 +433,48 @@ function renderDS() {
   renderToyBoxes();
 }
 
-// --- 6A & 6B. OOP Cookie Factory & Safety Net ---
+// --- 6A & 6B. OOP Complete Guide (Product/DigitalProduct) & Safety Net ---
 const OOP_PILLARS = [
-  { id: 'cutter', lbl: 'Class → Objects', note: '<strong>Cookie Cutter Blueprint:</strong> Write <code>class Cookie</code> once, then stamp out unlimited real cookies!', svg: `<rect x="15" y="25" width="145" height="65" rx="9" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="87" y="54" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">Class: CookieCutter</text><text x="87" y="72" text-anchor="middle" fill="var(--muted)" font-size="9.5">Blueprint (__init__)</text><line x1="160" y1="57" x2="225" y2="38" stroke="var(--accent-2)" stroke-width="2"/><line x1="160" y1="57" x2="225" y2="78" stroke="#fbbf24" stroke-width="2"/><rect x="225" y="14" width="185" height="38" rx="8" fill="rgba(52,211,153,0.15)" stroke="var(--accent-2)"/><text x="317" y="38" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🍪 c1 = Cookie("Choco")</text><rect x="225" y="62" width="185" height="38" rx="8" fill="rgba(251,191,36,0.15)" stroke="#fbbf24"/><text x="317" y="86" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🍪 c2 = Cookie("Vanilla")</text>` },
-  { id: 'encap', lbl: '1. Encapsulation', note: '<strong>Locked Piggy Bank:</strong> Keeps <code>_balance</code> hidden inside so outside bugs can’t corrupt it directly.', svg: `<rect x="55" y="16" width="310" height="84" rx="12" fill="rgba(56,189,248,0.12)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="45" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="800">🔒 PiggyBank Object</text><text x="210" y="66" text-anchor="middle" fill="var(--text)" font-size="11">Safe inside: _balance = $50</text><text x="210" y="84" text-anchor="middle" fill="var(--accent-2)" font-size="10.5" font-weight="700">Use .deposit(10) gatekeeper only!</text>` },
-  { id: 'inher', lbl: '2. Inheritance', note: '<strong>Parent → Child Traits:</strong> <code>ElectricCar(Car)</code> gets <code>drive()</code> for free and adds <code>charge()</code>!', svg: `<rect x="25" y="24" width="150" height="66" rx="9" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="100" y="52" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Parent: Car</text><text x="100" y="72" text-anchor="middle" fill="var(--muted)" font-size="10">.drive(), wheels=4</text><line x1="175" y1="57" x2="245" y2="57" stroke="var(--accent-2)" stroke-width="2.4"/><rect x="245" y="24" width="165" height="66" rx="9" fill="rgba(52,211,153,0.14)" stroke="var(--accent-2)"/><text x="327" y="52" text-anchor="middle" fill="var(--accent-2)" font-size="12" font-weight="800">Child: ElectricCar</text><text x="327" y="72" text-anchor="middle" fill="var(--text)" font-size="10">Inherits drive + .charge()</text>` },
-  { id: 'poly', lbl: '3. Polymorphism & 4. Abstraction', note: '<strong>One Button, Many Instruments:</strong> <code>pet.speak()</code> plays Woof for Dog & Meow for Cat—while hiding messy details (Abstraction).', svg: `<rect x="20" y="28" width="130" height="58" rx="9" fill="rgba(251,191,36,0.15)" stroke="#fbbf24"/><text x="85" y="61" text-anchor="middle" fill="#d97706" font-size="12" font-weight="800">pet.speak()</text><line x1="150" y1="57" x2="220" y2="34" stroke="var(--accent)" stroke-width="2"/><line x1="150" y1="57" x2="220" y2="80" stroke="#f472b6" stroke-width="2"/><rect x="220" y="14" width="185" height="36" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="312" y="37" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🐶 Dog → "Woof!"</text><rect x="220" y="62" width="185" height="36" rx="8" fill="var(--surface-2)" stroke="#f472b6"/><text x="312" y="85" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🐱 Cat → "Meow!"</text>` },
+  {
+    id: 'cutter', lbl: 'Class, Object & Instantiation',
+    note: '<strong>Blueprint → Working Copies:</strong> <code>class Product</code> is the blueprint; <code>drill = Product("Cordless Drill", 100)</code> is <b>Instantiation</b> creating an independent Object.',
+    svg: `<rect x="12" y="22" width="150" height="68" rx="9" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="87" y="50" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">Class: Product</text><text x="87" y="70" text-anchor="middle" fill="var(--muted)" font-size="9.5">Blueprint (__init__, __str__)</text><line x1="162" y1="56" x2="220" y2="38" stroke="var(--accent-2)" stroke-width="2"/><line x1="162" y1="56" x2="220" y2="76" stroke="#fbbf24" stroke-width="2"/><rect x="220" y="14" width="198" height="38" rx="8" fill="rgba(52,211,153,0.15)" stroke="var(--accent-2)"/><text x="319" y="38" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">drill = Product("Drill", 100)</text><rect x="220" y="62" width="198" height="38" rx="8" fill="rgba(251,191,36,0.15)" stroke="#fbbf24"/><text x="319" y="86" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">lamp = Product("Lamp", 40)</text>`,
+    code: 'def format_currency(amount):\n    return f"${amount:,.2f}"\n\nclass Product:\n    tax_rate = 0.08                    # Class Attribute (shared!)\n    def __init__(self, name, price):   # Dunder initializer\n        self.name = name               # Instance Attributes on self\n        self.price = price\n\ndrill = Product("Cordless Drill", 100) # Instantiation -> Object!',
+  },
+  {
+    id: 'encap', lbl: '1. Encapsulation & self/cls',
+    note: '<strong>Bundle Data + Methods Safely:</strong> Keep attributes (<code>self.price</code>) and methods together; update shared state via <code>@classmethod (cls)</code> and check rules with <code>@staticmethod</code>.',
+    svg: `<rect x="40" y="14" width="350" height="86" rx="12" fill="rgba(56,189,248,0.12)" stroke="var(--accent)" stroke-width="2"/><text x="215" y="40" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">🔒 Encapsulated Product Capsule</text><text x="215" y="61" text-anchor="middle" fill="var(--text)" font-size="11">Instance Attrs: self.name, self.price | Class Attr: cls.tax_rate</text><text x="215" y="81" text-anchor="middle" fill="var(--accent-2)" font-size="10.5" font-weight="700">@classmethod set_tax_rate(cls) · @staticmethod is_valid_price()</text>`,
+    code: 'class Product:\n    tax_rate = 0.08\n    def get_total(self):               # Instance method reads self\n        return self.price * (1 + self.tax_rate)\n    @classmethod\n    def set_tax_rate(cls, new_rate):   # Class method updates cls!\n        cls.tax_rate = new_rate\n    @staticmethod\n    def is_valid_price(price):         # Utility: no self or cls!\n        return price > 0\n\nProduct.set_tax_rate(0.06)\nprint(Product.is_valid_price(100))     # True',
+  },
+  {
+    id: 'inher', lbl: '2. Inheritance (super)',
+    note: '<strong>Parent → Child Reuse:</strong> <code>DigitalProduct(Product)</code> inherits <code>name</code>, <code>price</code> &amp; <code>__str__</code> automatically via <code>super().__init__(name, price)</code>.',
+    svg: `<rect x="20" y="22" width="155" height="68" rx="9" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="97" y="50" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Parent: Product</text><text x="97" y="70" text-anchor="middle" fill="var(--muted)" font-size="10">name, price, __str__()</text><line x1="175" y1="56" x2="238" y2="56" stroke="var(--accent-2)" stroke-width="2.4"/><rect x="238" y="22" width="175" height="68" rx="9" fill="rgba(52,211,153,0.14)" stroke="var(--accent-2)"/><text x="325" y="50" text-anchor="middle" fill="var(--accent-2)" font-size="11.5" font-weight="800">Child: DigitalProduct</text><text x="325" y="70" text-anchor="middle" fill="var(--text)" font-size="10">super().__init__() + size_mb</text>`,
+    code: 'class DigitalProduct(Product):         # Child inherits Parent Product!\n    def __init__(self, name, price, file_size_mb):\n        super().__init__(name, price)  # Reuse Parent initializer\n        self.file_size_mb = file_size_mb\n\nebook = DigitalProduct("Python Guide", 25, 15)',
+  },
+  {
+    id: 'poly', lbl: '3. Polymorphism & Dunder (__str__)',
+    note: '<strong>Same Method Name, Tailored Behavior:</strong> Calling <code>print(obj)</code> runs <code>__str__</code> on both objects, which calls <code>self.get_total()</code> (taxed for Drill vs tax-free for Ebook!).',
+    svg: `<rect x="16" y="28" width="136" height="58" rx="9" fill="rgba(251,191,36,0.15)" stroke="#fbbf24"/><text x="84" y="55" text-anchor="middle" fill="#d97706" font-size="11.5" font-weight="800">obj.get_total()</text><text x="84" y="72" text-anchor="middle" fill="var(--muted)" font-size="9.5">called by __str__</text><line x1="152" y1="57" x2="215" y2="34" stroke="var(--accent)" stroke-width="2"/><line x1="152" y1="57" x2="215" y2="80" stroke="#f472b6" stroke-width="2"/><rect x="215" y="14" width="202" height="36" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="316" y="37" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">drill → Cordless Drill: $106.00</text><rect x="215" y="62" width="202" height="36" rx="8" fill="var(--surface-2)" stroke="#f472b6"/><text x="316" y="85" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">ebook → Python Guide: $25.00</text>`,
+    code: 'class DigitalProduct(Product):\n    def get_total(self):               # Polymorphism override!\n        return self.price              # Tax-free digital override!\n\ndef __str__(self):                     # Dunder formats print(obj)\n    return f"{self.name}: {format_currency(self.get_total())}"\n\nprint(drill)   # Cordless Drill: $106.00\nprint(ebook)   # Python Guide: $25.00',
+  },
 ];
 let activeOop = 'cutter';
+const OOP_GLOSSARY = [
+  ['Function vs Class', 'def standalone vs class bundle', 'Function forgets state; Class bundles attributes + methods.'],
+  ['self vs cls', 'Object vs Class reference', 'self = this instance (self.price); cls = whole class (cls.tax_rate).'],
+  ['3 Method Types', 'Instance · @classmethod · @staticmethod', 'Instance uses self; @classmethod uses cls; @staticmethod needs neither.'],
+  ['Dunder (__init__/__str__)', 'Double-underscore hooks', 'Plug objects into Python syntax (creation & print(obj)).'],
+];
 function renderOop() {
   document.getElementById('oopTabs').innerHTML = OOP_PILLARS.map((o) => `<button type="button" class="seg-btn ${o.id === activeOop ? 'active' : ''}" data-id="${o.id}">${o.lbl}</button>`).join('');
   document.getElementById('oopTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { activeOop = b.dataset.id; renderOop(); }));
   const cur = OOP_PILLARS.find((o) => o.id === activeOop);
   document.getElementById('oopSvg').innerHTML = `<svg viewBox="0 0 430 112">${cur.svg}</svg>`;
   document.getElementById('oopNote').innerHTML = cur.note;
+  document.getElementById('oopCode').textContent = cur.code;
+  document.getElementById('oopGlossary').innerHTML = OOP_GLOSSARY.map(([t, c, d]) => `<div class="card"><strong>${t}</strong><code>${c}</code><span>${d}</span></div>`).join('');
 }
 
 let excCrash = false;
@@ -414,7 +492,8 @@ function renderExc() {
   </svg>`;
   document.getElementById('excNote').innerHTML = excCrash
     ? `<strong>Caught Safely!</strong> <code>except ZeroDivisionError:</code> caught the fall before returning <code>None</code>—then <code>finally:</code> still closed files!`
-    : `<strong>Smooth Landing!</strong> Zero errors → jumped cleanly into <code>else:</code> → then closed up inside <code>finally:</code>. Files use <code>with open("notes.txt", "r")</code>!`;
+    : `<strong>Smooth Landing!</strong> Zero errors → jumped cleanly into <code>else:</code> → then closed up inside <code>finally:</code>!`;
+  document.getElementById('excCode').textContent = `try:\n    ans = 10 / ${excCrash ? '0' : '2'}                      ${excCrash ? '# Raises ZeroDivisionError!' : '# Returns 5.0'}\nexcept ZeroDivisionError:\n    print("Cannot divide by 0!")       ${excCrash ? '# <-- Safety net caught it!' : ''}\nelse:\n    print("Answer:", ans)              ${!excCrash ? '# <-- Ran smoothly!' : ''}\nfinally:\n    print("Cleanup always runs!")\n\n# File Handling ("r" read, "w" write, "a" append):\nwith open("notes.txt", "a", encoding="utf-8") as f:\n    f.write("Saved safely!\\n")`;
 }
 document.getElementById('excOkBtn').addEventListener('click', () => { excCrash = false; renderExc(); });
 document.getElementById('excErrBtn').addEventListener('click', () => { excCrash = true; renderExc(); });

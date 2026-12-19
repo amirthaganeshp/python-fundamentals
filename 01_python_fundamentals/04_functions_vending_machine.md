@@ -87,3 +87,12 @@ def greet(name: str) -> str:
 
 print(greet("maya"))  # Output: HELLO MAYA!!!
 ```
+
+### 8. Comprehensions (1-Line List, Dictionary & Set Builders)
+Instead of writing an empty `[]`/`{}` and `.append()` loop, comprehensions build collections cleanly in 1 expression:
+```python
+nums = [1, 2, 3, 4]
+doubled = [n * 2 for n in nums if n > 1]           # List: [4, 6, 8]
+squares = {n: n * n for n in nums}                 # Dict: {1: 1, 2: 4, 3: 9, 4: 16}
+unique_mod = {n % 2 for n in nums}                 # Set: {0, 1}
+```

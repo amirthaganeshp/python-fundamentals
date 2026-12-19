@@ -1,25 +1,48 @@
-"""Chapter 3 beginner OOP, exception, and file-handling examples verified by pytest."""
+"""Chapter 3 OOP, exception, and file-handling examples verified by pytest."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 
-class Pet:
-    """Base blueprint (Parent Class)."""
+def format_currency(amount: float) -> str:
+    """Standalone reusable function formatting money cleanly."""
+    return f"${amount:,.2f}"
 
-    def __init__(self, name: str) -> None:
+
+class Product:
+    """Blueprint bundling attributes and methods (Encapsulation)."""
+
+    tax_rate = 0.08
+
+    def __init__(self, name: str, price: float) -> None:
         self.name = name
+        self.price = price
 
-    def speak(self) -> str:
-        return "..."
+    def get_total(self) -> float:
+        return self.price * (1 + self.tax_rate)
+
+    @classmethod
+    def set_tax_rate(cls, new_rate: float) -> None:
+        cls.tax_rate = new_rate
+
+    @staticmethod
+    def is_valid_price(price: float) -> bool:
+        return price > 0
+
+    def __str__(self) -> str:
+        return f"{self.name}: {format_currency(self.get_total())}"
 
 
-class Dog(Pet):
-    """Child Class inheriting Pet + overriding speak() (Polymorphism)."""
+class DigitalProduct(Product):
+    """Child class inheriting Product + overriding get_total (Polymorphism)."""
 
-    def speak(self) -> str:
-        return f"{self.name} says Woof!"
+    def __init__(self, name: str, price: float, file_size_mb: int) -> None:
+        super().__init__(name, price)
+        self.file_size_mb = file_size_mb
+
+    def get_total(self) -> float:
+        return self.price
 
 
 def safe_divide(a: float, b: float) -> float | None:

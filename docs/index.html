@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261218c">
+  <link rel="stylesheet" href="style.css?v=20261219">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -89,12 +89,25 @@
 
     <section id="chFlow" class="section two-col">
       <div class="panel">
-        <div class="sec-head">
-          <h2>3A. Conditionals: Forked Roads (<code>if / elif / else / match</code>)</h2>
-          <p>Slide the test score to watch Python drive down the matching green road!</p>
+        <div class="sec-head row-between">
+          <div>
+            <h2>3A. Conditionals: Forked Roads (<code>if / elif / else</code> &amp; <code>match-case</code>)</h2>
+            <p>Slide score or pick a command to watch Python take the matching green road!</p>
+          </div>
+          <div class="seg-buttons" style="margin:0;">
+            <button type="button" class="seg-btn active" id="roadIfBtn">if / elif / else</button>
+            <button type="button" class="seg-btn" id="roadMatchBtn">match - case</button>
+          </div>
         </div>
         <div class="inline-controls">
-          <label>Score: <strong id="roadScoreVal">85</strong> <input id="roadScore" type="range" min="20" max="100" step="5" value="85"></label>
+          <label id="roadScoreWrap">Score: <strong id="roadScoreVal">85</strong> <input id="roadScore" type="range" min="20" max="100" step="5" value="85"></label>
+          <label id="roadCmdWrap" style="display:none;">Command:
+            <select id="roadMatchCmd">
+              <option value="jump" selected>"jump"</option>
+              <option value="duck">"duck"</option>
+              <option value="wait">"wait" (default _)</option>
+            </select>
+          </label>
         </div>
         <div id="roadSvg" class="svg-wrap"></div>
         <pre id="roadCode" class="term"></pre>
@@ -102,12 +115,13 @@
 
       <div class="panel">
         <div class="sec-head">
-          <h2>3B. Loops: Conveyor Belt Scanner (<code>for / while / continue / break</code>)</h2>
-          <p>Step item-by-item! Watch <code>continue</code> skip Broccoli and <code>break</code> stop at Cookie.</p>
+          <h2>3B. Loops: <code>for</code>, <code>while</code>, <code>continue/break</code> &amp; <code>iter/next</code></h2>
+          <p>Step item-by-item across <code>for</code> conveyor belt, <code>while</code> battery countdown, or manual <code>iter() / next()</code> bookmark!</p>
         </div>
         <div class="seg-buttons">
-          <button type="button" class="seg-btn active" id="loopForBtn">for Loop (Conveyor)</button>
-          <button type="button" class="seg-btn" id="loopWhileBtn">while Loop (Battery)</button>
+          <button type="button" class="seg-btn active" id="loopForBtn">for (continue/break)</button>
+          <button type="button" class="seg-btn" id="loopWhileBtn">while (Battery)</button>
+          <button type="button" class="seg-btn" id="loopIterBtn">iter() &amp; next()</button>
           <button type="button" class="seg-btn" id="loopNext">▶ Next Step</button>
           <button type="button" class="seg-btn active" id="loopSkip">Skip Broccoli: ON</button>
           <button type="button" class="seg-btn" id="loopReset">↺ Restart</button>
@@ -121,8 +135,8 @@
     <section id="chFn" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>4. Functions: The Reusable Snack Vending Machine (7 Function Types)</h2>
-          <p>Drop ingredients in the top → gears inside <code>def</code> run → tasty answer pops out the bottom! Pick any function type to see how it works.</p>
+          <h2>4. Functions &amp; Comprehensions: Snack Vending Machine (7 Types + Comprehensions)</h2>
+          <p>Drop ingredients in the top → gears inside <code>def</code> run → result pops out! Switch across all 7 Function Types &amp; List/Dict/Set Comprehensions.</p>
         </div>
         <div id="fnTabs" class="seg-buttons"></div>
       </div>
@@ -168,20 +182,22 @@
       <div class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>6A. OOP Cookie Cutter &amp; The 4 Pillars</h2>
-            <p>One Class blueprint stamps many Objects. Explore the 4 OOP pillars visually!</p>
+            <h2>6A. OOP Blueprint (<code>Product</code>), Methods (<code>self/cls</code>) &amp; 4 Pillars</h2>
+            <p>Explore Class vs Object vs Instantiation, Instance/Class/Static/Dunder methods, Encapsulation, Inheritance &amp; Polymorphism with code!</p>
           </div>
           <div id="oopTabs" class="seg-buttons"></div>
         </div>
         <div id="oopSvg" class="svg-wrap"></div>
         <div id="oopNote" class="stage"></div>
+        <pre id="oopCode" class="term"></pre>
+        <div id="oopGlossary" class="card-grid" style="margin-top:10px;"></div>
       </div>
 
       <div class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>6B. Safety Net (<code>try / except / finally</code>) &amp; File Modes</h2>
-            <p>Keep your app from crashing—test safe math vs zero-division catch!</p>
+            <h2>6B. Safety Net (<code>try / except / else / finally</code>) &amp; File Handling</h2>
+            <p>Keep your app from crashing—test safe math vs zero-division catch with runnable Python code!</p>
           </div>
           <div class="seg-buttons">
             <button type="button" class="seg-btn active" id="excOkBtn">Run 10 ÷ 2 (Safe!)</button>
@@ -190,6 +206,7 @@
         </div>
         <div id="excSvg" class="svg-wrap"></div>
         <div id="excNote" class="stage"></div>
+        <pre id="excCode" class="term"></pre>
       </div>
     </section>
 
@@ -217,6 +234,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">python-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261218c" defer></script>
+  <script src="app.js?v=20261219" defer></script>
 </body>
 </html>
