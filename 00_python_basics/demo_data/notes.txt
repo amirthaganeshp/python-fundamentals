@@ -1,5 +1,0 @@
-INFO pipeline started
-WARN missing optional field on row 2
-INFO processed 5 student records
-ERROR timeout connecting to cache
-INFO pipeline finished

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Python Fundamentals — Complete 3-Part Curriculum &amp; Visual Lab</title>
-  <meta name="description" content="Structured Python curriculum covering Part I (Fundamentals, 7 Operator Types, Data Types, Conditionals, Loops, 7 Function Types), Part II (Strings, Lists, Tuples, Dicts, Sets, Arrays), Part III (OOP 4 Pillars, Exceptions, File Handling, SQLite, MongoDB, MySQL, Packages, Modules, DSA Libs & GUI), plus live interactive simulators.">
+  <title>Python Visually Explained | Interactive Beginner Playground</title>
+  <meta name="description" content="Picture-first interactive Python guide for beginners: sticky-note variables, 7 operator types, forked roads (if/else), conveyor-belt loops, vending-machine functions, string train slicing, 5 container toy boxes, OOP cookie factory, safety-net exceptions, SQL/MongoDB databases & GUI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261218">
+  <link rel="stylesheet" href="style.css?v=20261218b">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -17,7 +17,7 @@
       <div class="brand-group">
         <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
         <span class="sep">/</span>
-        <span class="brand-title">Python Fundamentals Visual Lab</span>
+        <span class="brand-title">Python Beginner's Visual Guide</span>
       </div>
       <div class="top-actions">
         <a class="btn-outline" href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">GitHub Repo →</a>
@@ -28,149 +28,177 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Part I: Fundamentals · Part II: Data Structures · Part III: OOP, Databases, DSA Libs &amp; GUI</p>
-      <h1>Python Fundamentals &amp; Subtypes Visually Explained</h1>
+      <p class="eyebrow">Picture-First Python Learning · Zero Jargon · Interactive Playgrounds</p>
+      <h1>Python Visually Explained for Beginners</h1>
       <p class="lead">
-        Complete structured roadmap across <strong>Python Basics</strong> (every subtype of Operators, Data Types, Conditionals, Loops &amp; Functions), <strong>Data Structures</strong> (Strings, Lists, Tuples, Dicts, Sets &amp; Arrays), and <strong>Ecosystem Engineering</strong> (OOP 4 Pillars, Exceptions, Files, SQLite/MongoDB/MySQL, Packages, DSA Libraries &amp; GUI)—plus interactive visual simulators.
+        Learn Python the way your brain actually remembers it—through <strong>Sticky-Note Nametags</strong>, <strong>Forked Traffic Roads</strong>, <strong>Factory Conveyor Belts</strong>, <strong>Snack Vending Machines</strong>, <strong>Letter Trains</strong>, <strong>Cookie Cutters</strong>, and <strong>Safety Nets</strong>.
       </p>
       <div class="chap-pills">
-        <a href="#chSyllabus">0. 3-Part Topic &amp; Subtype Explorer</a>
-        <a href="#ch0">1. Types &amp; Object References</a>
-        <a href="#ch1">2. Collections &amp; Bisect</a>
-        <a href="#ch2">3. OOP Slots RAM</a>
-        <a href="#ch3">4. Retry &amp; Async Waves</a>
-        <a href="#ch4">5. Result &amp; Intervals</a>
-        <a href="#chMods">6. All 9 Markdown Modules</a>
+        <a href="#chIO">1. Nametags &amp; I/O</a>
+        <a href="#chOps">2. Operators &amp; Data Types</a>
+        <a href="#chFlow">3. Roads (If/Else) &amp; Loops</a>
+        <a href="#chFn">4. Function Machine</a>
+        <a href="#chDS">5. String Train &amp; Toy Boxes</a>
+        <a href="#chOop">6. OOP Cookies &amp; Safety Net</a>
+        <a href="#chEco">7. DBs, Toolboxes &amp; GUI</a>
+        <a href="#chMods">8. Illustrated Chapters</a>
       </div>
     </section>
 
-    <section id="chSyllabus" class="section panel">
+    <section id="chIO" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>0. Interactive 3-Part Python Syllabus &amp; Concept Subtypes Explorer</h2>
-          <p>Choose a curriculum section, click any topic to see every subtype explained clearly alongside a runnable Python snippet.</p>
+          <h2>1. Introduction, Input/Output &amp; Sticky-Note Variables</h2>
+          <p><code>input()</code> is your keyboard mailbox, a <strong>variable</strong> is a sticky-note nametag stuck onto a data box, and <code>print()</code> is your screen megaphone!</p>
         </div>
-        <div id="sylPartTabs" class="seg-buttons"></div>
-      </div>
-      <div id="sylTopicTabs" class="seg-buttons"></div>
-      <div id="sylDetail" class="stage"></div>
-    </section>
-
-    <section id="ch0" class="section panel">
-      <div class="sec-head row-between">
-        <div>
-          <h2>1. Python Type Mutability &amp; Pass-by-Object-Reference Simulator</h2>
-          <p>Python passes object references. Compare <code>b = a</code> aliasing vs <code>a.copy()</code> vs immutable rebinding, and filter core types below.</p>
-        </div>
-        <div id="mutTabs" class="seg-buttons"></div>
-      </div>
-      <div class="inline-controls">
-        <span>Binding Mode:</span>
-        <select id="refMode">
-          <option value="alias" selected>Mutable Aliasing: b = a; b.append(4)</option>
-          <option value="copy">Shallow Copy: b = a.copy(); b.append(4)</option>
-          <option value="immut">Immutable Rebind: x = 10; y = x; y += 1</option>
+        <select id="varMode" aria-label="Variable box mode">
+          <option value="single" selected>Single Sticky Note (name + score)</option>
+          <option value="shared">Two Sticky Notes on 1 Box (b = a)</option>
+          <option value="copied">Separate Box Copy (b = a.copy())</option>
         </select>
       </div>
-      <div id="refChart" class="chart-wrap" style="margin-bottom:10px;"></div>
-      <div id="typeGrid" class="card-grid"></div>
+      <div class="inline-controls">
+        <label>Your Name: <input id="ioName" type="text" value="Maya" style="width:120px;"></label>
+        <label>Your Score: <strong id="ioScoreVal">85</strong> <input id="ioScore" type="range" min="10" max="100" step="5" value="85"></label>
+      </div>
+      <div id="ioSvg" class="svg-wrap"></div>
+      <pre id="ioCode" class="term"></pre>
     </section>
 
-    <section id="ch1" class="section two-col">
+    <section id="chOps" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>2. All 7 Operator Types, Keywords &amp; All 7 Data Types</h2>
+          <p>Play with numbers <strong>A</strong> and <strong>B</strong> across every Python operator family, then inspect which Data Types let you edit inside vs stay locked.</p>
+        </div>
+        <div id="opTabs" class="seg-buttons"></div>
+      </div>
+      <div class="inline-controls">
+        <label>A = <strong id="opAVal">7</strong> <input id="opA" type="range" min="1" max="15" step="1" value="7"></label>
+        <label>B = <strong id="opBVal">2</strong> <input id="opB" type="range" min="1" max="15" step="1" value="2"></label>
+      </div>
+      <div id="opSvg" class="svg-wrap"></div>
+      <div id="opNote" class="stage"></div>
+
+      <div class="row-between" style="margin-top:16px;margin-bottom:8px;">
+        <h3 style="margin:0;font-size:0.98rem;">The 7 Built-In Data Types &amp; Python Keywords</h3>
+        <div id="dtTabs" class="seg-buttons" style="margin:0;"></div>
+      </div>
+      <div id="dtGrid" class="card-grid"></div>
+    </section>
+
+    <section id="chFlow" class="section two-col">
       <div class="panel">
         <div class="sec-head">
-          <h2>2A. Collections: Dedup, Counter, Deque &amp; Bisect</h2>
-          <p>Edit comma-separated numbers to inspect <code>O(1)</code> deque window &amp; <code>O(log n)</code> <code>bisect_left</code>.</p>
+          <h2>3A. Conditionals: Forked Roads (<code>if / elif / else / match</code>)</h2>
+          <p>Slide the test score to watch Python drive down the matching green road!</p>
         </div>
         <div class="inline-controls">
-          <input id="colInput" type="text" value="5, 12, 5, 19, 27, 12, 34" style="min-width:210px;" aria-label="Items">
-          <label>Target: <input id="bisectTarget" type="number" value="15" style="width:72px;"></label>
+          <label>Score: <strong id="roadScoreVal">85</strong> <input id="roadScore" type="range" min="20" max="100" step="5" value="85"></label>
         </div>
-        <div id="colStage" class="stage"></div>
+        <div id="roadSvg" class="svg-wrap"></div>
+        <pre id="roadCode" class="term"></pre>
       </div>
 
-      <div id="ch2" class="panel">
+      <div class="panel">
         <div class="sec-head">
-          <h2>2B. OOP Memory (<code>__dict__</code> Class vs <code>@dataclass(slots=True)</code>)</h2>
-          <p>Eliminating per-instance <code>__dict__</code> cuts memory dramatically across 1,000–100,000 records.</p>
+          <h2>3B. Loops: Conveyor Belt Scanner (<code>for / while / continue / break</code>)</h2>
+          <p>Step item-by-item! Watch <code>continue</code> skip Broccoli and <code>break</code> stop at Cookie.</p>
         </div>
-        <div class="inline-controls">
-          <span>Instances (N): <strong id="slotNVal">10,000</strong></span>
-          <input id="slotN" type="range" min="1000" max="100000" step="1000" value="10000">
+        <div class="seg-buttons">
+          <button type="button" class="seg-btn active" id="loopNext">▶ Next Belt Step</button>
+          <button type="button" class="seg-btn" id="loopSkip">Toggle Skip Broccoli</button>
+          <button type="button" class="seg-btn" id="loopReset">↺ Restart Belt</button>
         </div>
-        <div id="slotChart" class="chart-wrap"></div>
-        <div id="slotMeta" class="stage" style="margin-top:8px;"></div>
+        <div id="loopSvg" class="svg-wrap"></div>
+        <div id="loopNote" class="stage"></div>
       </div>
     </section>
 
-    <section id="ch3" class="section two-col">
-      <div class="panel">
-        <div class="sec-head">
-          <h2>3A. <code>@retry</code> Decorator Execution &amp; Failure Recovery</h2>
-          <p>See how <code>@retry(max_attempts, exceptions)</code> retries transient errors before succeeding or re-raising <code>last_err</code>.</p>
+    <section id="chFn" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>4. Functions: The Reusable Snack Vending Machine (7 Function Types)</h2>
+          <p>Drop ingredients in the top → gears inside <code>def</code> run → tasty answer pops out the bottom! Pick any function type to see how it works.</p>
         </div>
-        <div class="inline-controls">
-          <label>max_attempts: <strong id="retMaxVal">3</strong> <input id="retMax" type="range" min="1" max="5" step="1" value="3"></label>
-          <label>Fails before OK: <strong id="retFailVal">2</strong> <input id="retFail" type="range" min="0" max="5" step="1" value="2"></label>
-        </div>
-        <div id="retChart" class="chart-wrap"></div>
-        <div id="retMeta" class="stage" style="margin-top:8px;"></div>
+        <div id="fnTabs" class="seg-buttons"></div>
       </div>
-
-      <div class="panel">
-        <div class="sec-head">
-          <h2>3B. Generator <code>O(1)</code> RAM &amp; <code>asyncio.Semaphore</code> Waves</h2>
-          <p>Compare <code>O(n)</code> list RAM vs <code>O(1)</code> <code>yield</code> and visualize bounded <code>Semaphore(limit)</code> lanes.</p>
-        </div>
-        <div class="inline-controls">
-          <span>Tasks (N): <strong id="genNVal">10</strong> <input id="genNInput" type="range" min="4" max="24" step="2" value="10"></span>
-          <span>Semaphore Limit: <strong id="semVal">3</strong> <input id="semInput" type="range" min="1" max="6" step="1" value="3"></span>
-        </div>
-        <div id="concChart" class="chart-wrap"></div>
-        <div id="concMeta" class="stage" style="margin-top:8px;"></div>
-      </div>
-    </section>
-
-    <section id="ch4" class="section two-col">
-      <div class="panel">
-        <div class="sec-head">
-          <h2>4A. Static Typing <code>Result[T, E]</code> Boundary Guard</h2>
-          <p>Test how <code>parse_job_record</code> rejects <code>True</code> booleans, empty IDs (<code>SchemaError</code>), and invalid statuses.</p>
-        </div>
-        <div class="inline-controls">
-          <input id="resId" type="text" value="etl-42" placeholder="job_id" style="width:95px;">
-          <input id="resDur" type="text" value="180" placeholder="duration_ms" style="width:95px;">
-          <select id="resStat">
-            <option value="succeeded" selected>succeeded</option>
-            <option value="running">running</option>
-            <option value="failed">failed</option>
-            <option value="unknown">unknown (invalid)</option>
+      <div class="inline-controls">
+        <label>Ingredient:
+          <select id="fnFruit">
+            <option value="🍓 Strawberry" selected>🍓 Strawberry</option>
+            <option value="🍌 Banana">🍌 Banana</option>
+            <option value="🥭 Mango">🥭 Mango</option>
           </select>
-        </div>
-        <div id="resOut" class="stage"></div>
+        </label>
+        <label>Cups: <strong id="fnCupsVal">2</strong> <input id="fnCups" type="range" min="1" max="4" step="1" value="2"></label>
       </div>
-
-      <div class="panel">
-        <div class="sec-head">
-          <h2>4B. Overlapping Interval Merge Sweep (<code>07_algorithms_and_testing</code>)</h2>
-          <p>Visualize sorting by start and merging <code>[start, end]</code> spans in <code>O(n log n)</code>.</p>
-        </div>
-        <div class="inline-controls">
-          <select id="ivPreset">
-            <option value="1-3,2-6,8-10,9-12" selected>[1,3], [2,6], [8,10], [9,12] (2 clusters)</option>
-            <option value="1-10,2-3,4-7,9-14">[1,10], [2,3], [4,7], [9,14] (1 mega-span)</option>
-            <option value="1-2,4-5,7-9">[1,2], [4,5], [7,9] (disjoint)</option>
-          </select>
-        </div>
-        <div id="ivChart" class="chart-wrap"></div>
-        <div id="ivMeta" class="stage" style="margin-top:8px;"></div>
-      </div>
+      <div id="fnSvg" class="svg-wrap"></div>
+      <pre id="fnCode" class="term"></pre>
     </section>
 
-    <section id="chMods" class="section panel">
+    <section id="chDS" class="panel section">
       <div class="sec-head">
-        <h2>5. All 9 Python Curriculum Modules (Segmented <code>.md</code> Guides + Tested Code)</h2>
-        <p>Click any folder card to open its visual Markdown handbooks, tested <code>.py</code> modules, and <code>pytest</code> suites on GitHub.</p>
+        <h2>5. Data Structures: Interactive Letter Train (<code>str</code>) &amp; 5 Toy Boxes</h2>
+        <p>Slice a word like numbered train cars (positive seats on top, negative seats below), then compare List, Tuple, Dict, Set &amp; Array.</p>
+      </div>
+      <div class="inline-controls">
+        <label>Word: <input id="strWord" type="text" value="PYTHON" maxlength="8" style="width:110px;"></label>
+        <label>Start: <strong id="strStartVal">0</strong> <input id="strStart" type="range" min="0" max="6" step="1" value="0"></label>
+        <label>Stop: <strong id="strStopVal">4</strong> <input id="strStop" type="range" min="0" max="6" step="1" value="4"></label>
+      </div>
+      <div id="strSvg" class="svg-wrap"></div>
+      <div id="strNote" class="stage" style="margin-bottom:14px;"></div>
+
+      <h3 style="margin:0 0 8px;font-size:0.98rem;">Choose Your Toy Box (`List` vs `Tuple` vs `Dictionary` vs `Set` vs `Array`)</h3>
+      <div id="dsBoxSvg" class="svg-wrap"></div>
+    </section>
+
+    <section id="chOop" class="section two-col">
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>6A. OOP Cookie Cutter &amp; The 4 Pillars</h2>
+            <p>One Class blueprint stamps many Objects. Explore the 4 OOP pillars visually!</p>
+          </div>
+          <div id="oopTabs" class="seg-buttons"></div>
+        </div>
+        <div id="oopSvg" class="svg-wrap"></div>
+        <div id="oopNote" class="stage"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>6B. Safety Net (<code>try / except / finally</code>) &amp; File Modes</h2>
+            <p>Keep your app from crashing—test safe math vs zero-division catch!</p>
+          </div>
+          <div class="seg-buttons">
+            <button type="button" class="seg-btn active" id="excOkBtn">Run 10 ÷ 2 (Safe!)</button>
+            <button type="button" class="seg-btn" id="excErrBtn">Run 10 ÷ 0 (Oops!)</button>
+          </div>
+        </div>
+        <div id="excSvg" class="svg-wrap"></div>
+        <div id="excNote" class="stage"></div>
+      </div>
+    </section>
+
+    <section id="chEco" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>7. Databases (SQLite, MySQL, MongoDB), Toolboxes (Modules/Packages), DSA Libs &amp; GUI</h2>
+          <p>See visually how Spreadsheet Tables differ from JSON Cabinets, how Modules snap into Packages, and what a Tkinter GUI window looks like.</p>
+        </div>
+        <div id="ecoTabs" class="seg-buttons"></div>
+      </div>
+      <div id="ecoSvg" class="svg-wrap"></div>
+      <pre id="ecoCode" class="term"></pre>
+    </section>
+
+    <section id="chMods" class="panel section">
+      <div class="sec-head">
+        <h2>8. Illustrated Python Book Chapters (Click Any Chapter to Read on GitHub)</h2>
+        <p>Organized step-by-step from Day 1 basics to Databases and GUIs—with clean tested examples.</p>
       </div>
       <div id="modGrid" class="card-grid"></div>
     </section>
@@ -179,6 +207,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">python-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261218" defer></script>
+  <script src="app.js?v=20261218b" defer></script>
 </body>
 </html>

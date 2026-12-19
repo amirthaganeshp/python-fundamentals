@@ -1,7 +1,7 @@
 [project]
 name = "python-fundamentals"
 version = "0.1.0"
-description = "Clean, tested Python fundamentals covering data structures, OOP, generators, typing, file ETL, concurrency, and algorithms."
+description = "Friendly, visual, and intuitive Python Learner's Guide covering Fundamentals, Data Structures, OOP, Files, Errors, Databases, Packages, DSA Libraries, and GUI."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -14,26 +14,8 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = [
-    "00_python_basics",
-    "01_data_structures",
-    "02_oop_and_dataclasses",
-    "03_iterators_generators_decorators",
-    "04_typing_and_error_handling",
-    "05_files_json_csv_cli",
-    "06_concurrency_and_async",
-    "07_algorithms_and_testing",
-]
-pythonpath = [
-    "00_python_basics",
-    "01_data_structures",
-    "02_oop_and_dataclasses",
-    "03_iterators_generators_decorators",
-    "04_typing_and_error_handling",
-    "05_files_json_csv_cli",
-    "06_concurrency_and_async",
-    "07_algorithms_and_testing",
-]
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

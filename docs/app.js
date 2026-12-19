@@ -7,476 +7,432 @@ if (t) {
   });
 }
 
-// --- 0. 3-Part Interactive Python Syllabus & Subtypes Explorer ---
-const SYLLABUS = {
-  part1: {
-    lbl: 'Part I · Python Fundamentals',
-    topics: [
-      {
-        id: 'intro', lbl: 'Introduction',
-        summary: 'Interpreted, dynamically typed language using 4-space indentation for blocks (source .py → bytecode .pyc → Python VM).',
-        subtypes: [
-          { t: 'Indentation Blocks', c: '4 spaces (no {})', d: 'Defines scope for if, loops, def, and class cleanly.' },
-          { t: 'Dynamic Typing', c: 'x = 10; x = "hi"', d: 'Variables are labels pointing to typed objects in memory.' },
-          { t: 'Entrypoint Guard', c: 'if __name__ == "__main__":', d: 'Prevents scripts from auto-running when imported elsewhere.' },
-        ],
-        code: '# Run safely only as a script, not on import\ndef main() -> None:\n    print("Python Virtual Machine ready!")\n\nif __name__ == "__main__":\n    main()',
-      },
-      {
-        id: 'io', lbl: 'Input & Output',
-        summary: 'Read interactive text with input() (always returns str) and format rich outputs using print() and f-strings.',
-        subtypes: [
-          { t: 'input()', c: 'val = input("Prompt: ")', d: 'Always returns str; wrap in int() / float() for math.' },
-          { t: 'print(sep, end)', c: 'print(a, b, sep=" | ")', d: 'Customize separator between items and trailing character.' },
-          { t: 'f-strings', c: 'f"{pct:.1%} · {num:,}"', d: 'Fast inline expression formatting with precision specs.' },
-        ],
-        code: 'name = "Ada"   # e.g. from input("Name: ").strip()\nscore = 0.945\nprint("Learner", name, f"{score:.1%}", sep=" | ")',
-      },
-      {
-        id: 'vars', lbl: 'Variables',
-        summary: 'Reference labels following snake_case naming rules, resolved using the LEGB scope order.',
-        subtypes: [
-          { t: 'Multiple & Unpacking', c: 'a, *mid, b = [1,2,3,4]', d: 'Assign/swap in one line: a, b = b, a.' },
-          { t: 'LEGB Scope Order', c: 'Local → Enclosing → Global → Built-in', d: 'Python searches scopes inside-out to resolve names.' },
-          { t: 'Constants Convention', c: 'MAX_RETRIES = 3', d: 'UPPER_CASE signals read-only module configuration.' },
-        ],
-        code: 'TAX_RATE = 0.08            # Global constant\na, b = 10, 20\na, b = b, a                # Pythonic swap without temp var!\nhead, *tail = [1, 2, 3, 4] # head=1, tail=[2, 3, 4]',
-      },
-      {
-        id: 'ops', lbl: 'Operators (7 Types)',
-        summary: 'Python organizes operators into 7 distinct categories—never confuse == (value equality) with is (object identity)!',
-        subtypes: [
-          { t: '1. Arithmetic', c: '+  -  *  /  //  %  **', d: '// floor divides (7//2==3); % modulo; ** exponent.' },
-          { t: '2. Comparison', c: '==  !=  <  <=  >  >=', d: 'Supports chained comparisons: 0 <= score <= 100.' },
-          { t: '3. Logical', c: 'and  or  not', d: 'Short-circuit evaluation returning truthy/falsy values.' },
-          { t: '4. Assignment & Walrus', c: '=  +=  -=  *=  :=', d: 'Walrus := assigns inside expressions: if (n := len(x)) > 0:' },
-          { t: '5. Bitwise', c: '&  |  ^  ~  <<  >>', d: 'Operates bit-by-bit on integer flags and masks.' },
-          { t: '6. Identity', c: 'is  is not', d: 'Compares memory id() — ALWAYS use `if x is None:`.' },
-          { t: '7. Membership', c: 'in  not in', d: 'Tests presence in str, list, tuple, set (O(1)), or dict keys.' },
-        ],
-        code: 'print(7 // 2, 7 % 2, 2 ** 3)  # 3 1 8\nitems = [10, 20, 30]\nif (n := len(items)) > 2 and 20 in items:\n    print(f"Found among {n} items")',
-      },
-      {
-        id: 'kw', lbl: 'Keywords',
-        summary: 'Reserved Python words checked via `import keyword; keyword.kwlist`—grouped cleanly by role.',
-        subtypes: [
-          { t: 'Truth & Absence', c: 'True · False · None', d: 'Singletons representing boolean state and null.' },
-          { t: 'Control & Loops', c: 'if/elif/else · for/while · break/continue/pass', d: 'Branching, iteration, and early exit.' },
-          { t: 'Defs, Scope & Errors', c: 'def/return/yield · class · global/nonlocal · try/except/raise', d: 'Functions, OOP, scope override, exceptions.' },
-          { t: 'Context & Async', c: 'with/as · import/from · async/await', d: 'Safe resource cleanup and concurrent coroutines.' },
-        ],
-        code: 'import keyword\nprint("Total keywords:", len(keyword.kwlist))\n# Soft keywords (Python 3.10+): match, case, type, _',
-      },
-      {
-        id: 'dtypes', lbl: 'Data Types (7 Categories)',
-        summary: 'Every built-in value belongs to one of 7 categories—split clearly between Mutable and Immutable objects.',
-        subtypes: [
-          { t: '1. Numeric (Immutable)', c: 'int · float · complex', d: 'Arbitrary-precision ints, IEEE floats, complex 3+4j.' },
-          { t: '2. Sequence', c: 'str, tuple, range (Immut) · list (Mut)', d: 'Ordered indexable sequences supporting slicing [a:b].' },
-          { t: '3. Mapping (Mutable)', c: 'dict {key: value}', d: 'Order-preserving O(1) hash map.' },
-          { t: '4. Set Types', c: 'set (Mut) · frozenset (Immut)', d: 'Unique unordered elements; frozenset is hashable.' },
-          { t: '5. Boolean & None', c: 'bool · NoneType', d: 'Note: bool is a subclass of int (`True == 1`)!' },
-          { t: '6. Binary', c: 'bytes (Immut) · bytearray (Mut)', d: 'Raw byte buffers for files, images, sockets.' },
-        ],
-        code: 'count, ratio, cnum = 42, 3.14, 2 + 3j\nseq_types = ("immutable", [1, 2], range(3))\nunique_ro = frozenset({"py", "sql"})',
-      },
-      {
-        id: 'cond', lbl: 'Conditional Statements (6 Forms)',
-        summary: 'From simple if-guards to single-line Ternary expressions and Python 3.10+ match-case pattern matching.',
-        subtypes: [
-          { t: '1–3. if / if-else / if-elif-else', c: 'Multi-branch checks', d: 'First True branch runs; rest are skipped.' },
-          { t: '4. Nested if (prefer early return)', c: 'Guard clauses', d: 'Keep code flat by returning early on invalid cases.' },
-          { t: '5. Ternary Expression', c: 'x if cond else y', d: 'Concise value assignment in one readable line.' },
-          { t: '6. match-case (3.10+)', c: 'match cmd: case ["get", k]:', d: 'Destructures sequences, dicts & classes cleanly!' },
-        ],
-        code: 'status = "Pass" if score >= 70 else "Retry"\nmatch ("move", 10):\n    case ("move", steps) if steps > 0:\n        print(f"Advancing {steps}")',
-      },
-      {
-        id: 'loops', lbl: 'Loops & Controls',
-        summary: 'Iterate over collections with `for` (preferred), wait on conditions with `while`, and steer flow cleanly.',
-        subtypes: [
-          { t: 'for + enumerate / zip', c: 'for i, v in enumerate(arr):', d: 'Iterate directly over elements without manual index bugs.' },
-          { t: 'while + guard', c: 'while retries < 3:', d: 'Repeats until condition turns False (guard against infinite loops!).' },
-          { t: 'break / continue / pass', c: 'Exit · Skip · Placeholder', d: 'break stops loop; continue skips step; pass is a no-op stub.' },
-          { t: 'for ... else / while ... else', c: 'No-break completion hook', d: 'else block executes ONLY if loop did NOT hit break!' },
-        ],
-        code: 'for item in [2, 4, 6]:\n    if item == 5: break\nelse:\n    print("5 not found — loop finished cleanly!")',
-      },
-      {
-        id: 'funcs', lbl: 'Functions (7 Types)',
-        summary: 'Python functions are first-class objects—supporting flexible args, lambdas, recursion, lazy generators & decorators.',
-        subtypes: [
-          { t: '1. Built-in & 2. User def', c: 'len(), sum(), def fn():', d: 'Core modular building blocks with type annotations.' },
-          { t: '3. Positional, Default, *args, **kwargs', c: 'def f(a, b=1, *args, **kw):', d: '*args packs tuple; **kwargs packs dict. Never use [] defaults!' },
-          { t: '4. Anonymous (lambda)', c: 'lambda x: x * 2', d: 'Compact inline callback for sorted(..., key=...) & map().' },
-          { t: '5. Recursive Functions', c: 'calls itself + base case', d: 'Clean tree/graph traversal (watch recursion limit / @lru_cache).' },
-          { t: '6. Generator (yield) & 7. Decorators', c: 'yield x · @retry', d: 'Streams O(1) RAM sequences & wraps functions cleanly.' },
-        ],
-        code: 'def tag_user(name: str, *roles: str, active: bool = True) -> dict:\n    return {"name": name, "roles": roles, "active": active}\n\nsorted_pts = sorted([(1, 9), (2, 3)], key=lambda p: p[1])',
-      },
-    ],
-  },
-  part2: {
-    lbl: 'Part II · Python Data Structures',
-    topics: [
-      {
-        id: 'str', lbl: 'String (str)',
-        summary: 'Immutable UTF-8 character sequences supporting negative indexing, slicing [start:stop:step], and rich text methods.',
-        subtypes: [
-          { t: 'Slicing & Reversal', c: 's[1:4], s[::-1]', d: 'Create substrings cleanly in O(k) without mutating original.' },
-          { t: 'Cleaning & Splitting', c: '.strip(), .split(","), .join()', d: 'Use "".join(parts) instead of += inside loops (avoids O(n²) copies!).' },
-        ],
-        code: 'raw = "  py,sql,docker  "\ntags = raw.strip().split(",")    # ["py", "sql", "docker"]\nclean = " | ".join(t.upper() for t in tags)',
-      },
-      {
-        id: 'list', lbl: 'List (list)',
-        summary: 'Ordered, mutable dynamic array holding heterogeneous or homogeneous elements with O(1) amortized append().',
-        subtypes: [
-          { t: 'Mutation Methods', c: '.append(x), .extend(it), .pop()', d: 'O(1) tail push/pop; insert(0, x) is O(n) (use deque for heads!).' },
-          { t: 'List Comprehensions', c: '[x*x for x in nums if x > 0]', d: 'Pythonic, readable filter+map replacement.' },
-        ],
-        code: 'nums = [1, 2, 3]\nnums.extend([4, 5])\nsquares = [n * n for n in nums if n % 2 == 1]  # [1, 9, 25]',
-      },
-      {
-        id: 'tuple', lbl: 'Tuples (tuple)',
-        summary: 'Ordered, immutable sequences ideal for fixed coordinate records, multi-value function returns, and dict keys.',
-        subtypes: [
-          { t: 'Packing / Unpacking', c: 'x, y = (37.7, -122.4)', d: 'Remember 1-item tuple needs trailing comma: single = (42,).' },
-          { t: 'NamedTuple', c: 'typing.NamedTuple', d: 'Readable field access (pt.lat) with tuple immutability!' },
-        ],
-        code: 'def min_max(xs: list[int]) -> tuple[int, int]:\n    return min(xs), max(xs)\nlo, hi = min_max([8, 2, 15])',
-      },
-      {
-        id: 'dict', lbl: 'Dictionary (dict)',
-        summary: 'Order-preserving O(1) hash table mapping unique hashable keys to values.',
-        subtypes: [
-          { t: 'Safe Reads & Defaults', c: 'd.get(k, 0) · d.setdefault()', d: 'Prevents KeyError crashes cleanly.' },
-          { t: 'Dict Views & Comprehensions', c: '.keys(), .values(), .items()', d: '{k: v for k, v in pairs if v > 0}' },
-        ],
-        code: 'counts = {"api": 4, "db": 2}\nhits = counts.get("cache", 0)    # 0 without KeyError\ninverted = {v: k for k, v in counts.items()}',
-      },
-      {
-        id: 'set', lbl: 'Set (set & frozenset)',
-        summary: 'Unordered hash table of unique items enabling O(1) `x in s` membership tests and mathematical set algebra.',
-        subtypes: [
-          { t: 'Set Algebra Operators', c: 'a | b (Union) · a & b (Inter) · a - b (Diff)', d: 'Express deduplication & comparisons cleanly.' },
-          { t: 'frozenset', c: 'frozenset({1, 2})', d: 'Immutable, hashable set usable as a dict key.' },
-        ],
-        code: 'need = {"py", "sql", "docker"}\nhave = {"py", "k8s"}\nmissing = need - have     # {"sql", "docker"}\nshared = need & have      # {"py"}',
-      },
-      {
-        id: 'arrays', lbl: 'Arrays (list vs array.array vs NumPy)',
-        summary: 'Python offers 3 array flavors depending on whether you need mixed objects, compact stdlib C buffers, or vectorized math.',
-        subtypes: [
-          { t: '1. Python list', c: '[1, "a", True]', d: 'Flexible object pointers; great general container.' },
-          { t: '2. array.array (Stdlib)', c: 'array("i", [1, 2, 3])', d: 'Contiguous homogeneous C values (~3× lower RAM than list).' },
-          { t: '3. numpy.ndarray', c: 'np.array([1.0, 2.0])', d: 'Vectorized SIMD matrix/tensor math for data science & ML.' },
-        ],
-        code: 'from array import array\nbuf = array("i", [10, 20, 30])  # Compact signed 32-bit C ints\nbuf.append(40)',
-      },
-    ],
-  },
-  part3: {
-    lbl: 'Part III · OOP, Files, DBs, Modules, DSA & GUI',
-    topics: [
-      {
-        id: 'oop', lbl: 'OOP Concepts (4 Pillars & Types)',
-        summary: 'Organize state & behavior using Classes, Objects, the 4 OOP Pillars, Method Types, and memory-lean @dataclass(slots=True).',
-        subtypes: [
-          { t: '4 Pillars', c: 'Encapsulation · Inheritance · Polymorphism · Abstraction', d: '_private attrs; ABC abstract methods; unified duck-typed interfaces.' },
-          { t: 'Inheritance Types', c: 'Single · Multilevel · Multiple (MRO)', d: 'C3 linearization super() resolves diamond hierarchies safely.' },
-          { t: '3 Method Types', c: 'instance(self) · @classmethod(cls) · @staticmethod', d: 'Factory constructors use @classmethod; stateless helpers @staticmethod.' },
-          { t: 'Dataclasses + Slots', c: '@dataclass(frozen=True, slots=True)', d: 'Auto-generates __init__/__repr__ and eliminates __dict__ overhead.' },
-        ],
-        code: 'from dataclasses import dataclass\n@dataclass(frozen=True, slots=True)\nclass Point:\n    x: float\n    y: float',
-      },
-      {
-        id: 'exc', lbl: 'Exception Handling',
-        summary: 'Handle runtime failures explicitly with `try / except / else / finally`—never use bare `except:`.',
-        subtypes: [
-          { t: 'Full 4-Clause Flow', c: 'try → except E → else (no err) → finally (cleanup)', d: 'finally ALWAYS runs even if an error occurred.' },
-          { t: 'Custom Exceptions', c: 'class AppError(Exception): pass', d: 'Subclass Exception to distinguish domain errors cleanly.' },
-        ],
-        code: 'try:\n    val = int("42")\nexcept ValueError as err:\n    print("Bad number:", err)\nelse:\n    print("Parsed cleanly:", val)\nfinally:\n    print("Cleanup always runs")',
-      },
-      {
-        id: 'files', lbl: 'File Handling (pathlib & Modes)',
-        summary: 'Always use context managers (`with open(...)`) or `pathlib.Path` so file descriptors close automatically.',
-        subtypes: [
-          { t: 'File Modes', c: '"r" read · "w" overwrite · "a" append · "rb/wb" binary', d: 'Specify encoding="utf-8" for portable text files.' },
-          { t: 'pathlib + JSON/CSV', c: 'Path("data.json").read_text()', d: 'Cross-platform paths across Windows, Linux, and macOS.' },
-        ],
-        code: 'from pathlib import Path\nimport json\np = Path("config.json")\n# p.write_text(json.dumps({"env": "prod"}), encoding="utf-8")',
-      },
-      {
-        id: 'sqlite', lbl: 'Python Database (sqlite3)',
-        summary: 'Zero-config relational SQL built right into Python’s standard library following DB-API 2.0 (`?` parameterized queries).',
-        subtypes: [
-          { t: '5-Step DB-API Lifecycle', c: 'connect → cursor → execute(sql, ?) → commit → close', d: 'Parameterized `?` tuples prevent SQL injection completely!' },
-        ],
-        code: 'import sqlite3\nwith sqlite3.connect(":memory:") as conn:\n    conn.execute("CREATE TABLE t (id INT, name TEXT)")\n    conn.execute("INSERT INTO t VALUES (?, ?)", (1, "Ada"))',
-      },
-      {
-        id: 'mongo', lbl: 'MongoDB (pymongo NoSQL)',
-        summary: 'Document database storing schema-flexible JSON/BSON records inside Collections via `pymongo`.',
-        subtypes: [
-          { t: 'CRUD Operations', c: 'insert_one · find · update_one · delete_one', d: 'Ideal for nested JSON events, logs, and variable schemas.' },
-        ],
-        code: '# from pymongo import MongoClient\n# col = MongoClient("mongodb://localhost:27017")["app"]["users"]\n# col.insert_one({"name": "Ada", "tags": ["py", "ml"]})',
-      },
-      {
-        id: 'mysql', lbl: 'MySQL (mysql-connector)',
-        summary: 'Production client-server relational database accessed with `%s` parameterized placeholders and `dictionary=True` cursors.',
-        subtypes: [
-          { t: 'Parameterized Queries', c: 'cur.execute("SELECT * FROM u WHERE id=%s", (uid,))', d: 'Supports ACID transactions and connection pooling.' },
-        ],
-        code: '# import mysql.connector\n# conn = mysql.connector.connect(host="localhost", user="app", database="db")\n# cur = conn.cursor(dictionary=True)',
-      },
-      {
-        id: 'pkg', lbl: 'Packages (__init__.py & uv)',
-        summary: 'A Package is a folder containing `__init__.py` organizing cohesive modules, configured via `pyproject.toml`.',
-        subtypes: [
-          { t: 'Package Layout', c: 'pkg/__init__.py + pyproject.toml', d: 'Enables clean `from mypkg.etl import load` imports.' },
-          { t: 'Environment Isolation', c: 'uv sync · python -m venv .venv', d: 'Keeps project dependencies reproducible via uv.lock.' },
-        ],
-        code: '# pyproject.toml defines project metadata & dependencies\n# uv run pytest -v   (runs safely inside .venv!)',
-      },
-      {
-        id: 'mods', lbl: 'Modules (Imports & Stdlib)',
-        summary: 'Any `.py` file is a Module—reused via `import mod`, `from mod import fn`, alongside Python’s rich Standard Library.',
-        subtypes: [
-          { t: 'Import Styles', c: 'import math · from pathlib import Path', d: 'Avoid wildcard `from mod import *` (pollutes namespace).' },
-          { t: 'Core Stdlib Modules', c: 'os · sys · math · datetime · json · csv · re', d: 'Built-in tools ready with zero pip installs.' },
-        ],
-        code: 'from datetime import datetime, timezone\nnow = datetime.now(timezone.utc).isoformat()',
-      },
-      {
-        id: 'dsalib', lbl: 'DSA Libraries (Stdlib Superpowers)',
-        summary: 'Skip reinventing basic structures—Python’s stdlib ships battle-tested C-speed DSA primitives.',
-        subtypes: [
-          { t: 'collections', c: 'deque (O(1) queue) · Counter · defaultdict', d: 'BFS queues, sliding windows & frequency maps.' },
-          { t: 'heapq & bisect', c: 'Min-Heap O(log n) · Binary Search O(log n)', d: 'Priority queues, top-K & sorted list insertion.' },
-          { t: 'itertools & functools', c: 'combinations · product · @lru_cache', d: 'Lazy combinatorics & instant DP memoization.' },
-        ],
-        code: 'from collections import Counter, deque\nimport heapq\ncounts = Counter(["py", "sql", "py"])  # {"py": 2, "sql": 1}',
-      },
-      {
-        id: 'gui', lbl: 'Python GUI Frameworks',
-        summary: 'Build desktop utilities with built-in Tkinter, polished CustomTkinter/PyQt6, or browser data apps with Streamlit.',
-        subtypes: [
-          { t: 'Tkinter / CustomTkinter', c: 'Built-in stdlib GUI / modern dark theme', d: 'Zero-install desktop forms, buttons & dialogs.' },
-          { t: 'PyQt6 / PySide6', c: 'Full cross-platform C++ Qt desktop suite', d: 'Rich commercial desktop apps, charts & tables.' },
-          { t: 'Streamlit / Gradio', c: 'Browser-based interactive Python UIs', d: 'Fastest way to turn ML/data scripts into web apps.' },
-        ],
-        code: 'import tkinter as tk\n# root = tk.Tk(); root.title("Monitor")\n# tk.Label(root, text="Status: OK").pack()\n# root.mainloop()',
-      },
-    ],
-  },
-};
+// --- 1. Sticky-Note Variables & I/O ---
+function renderIO() {
+  const name = (document.getElementById('ioName').value || 'Maya').slice(0, 14);
+  const score = Number(document.getElementById('ioScore').value);
+  const mode = document.getElementById('varMode').value;
+  document.getElementById('ioScoreVal').textContent = String(score);
 
-let activePart = 'part1';
-let activeTopic = 'ops';
+  let boxesSvg = '';
+  let code = '';
+  if (mode === 'single') {
+    boxesSvg = `
+      <rect x="265" y="14" width="230" height="50" rx="10" fill="rgba(56,189,248,0.14)" stroke="var(--accent)" stroke-width="1.8"/>
+      <rect x="275" y="24" width="66" height="30" rx="5" fill="#fbbf24"/><text x="308" y="43" text-anchor="middle" fill="#0b1020" font-size="11.5" font-weight="800">name</text>
+      <text x="362" y="44" fill="var(--accent)" font-size="14" font-weight="800">→</text>
+      <text x="435" y="44" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="800">"${name}"</text>
 
-function renderSyllabus() {
-  const parts = Object.keys(SYLLABUS);
-  document.getElementById('sylPartTabs').innerHTML = parts.map((p) => `<button type="button" class="seg-btn ${p === activePart ? 'active' : ''}" data-p="${p}">${SYLLABUS[p].lbl}</button>`).join('');
-  document.getElementById('sylPartTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
-    activePart = b.dataset.p;
-    activeTopic = SYLLABUS[activePart].topics[0].id;
-    renderSyllabus();
-  }));
-
-  const topics = SYLLABUS[activePart].topics;
-  if (!topics.some((tp) => tp.id === activeTopic)) activeTopic = topics[0].id;
-
-  document.getElementById('sylTopicTabs').innerHTML = topics.map((tp) => `<button type="button" class="seg-btn ${tp.id === activeTopic ? 'active' : ''}" data-t="${tp.id}">${tp.lbl}</button>`).join('');
-  document.getElementById('sylTopicTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
-    activeTopic = b.dataset.t;
-    renderSyllabus();
-  }));
-
-  const cur = topics.find((tp) => tp.id === activeTopic);
-  const subHtml = cur.subtypes.map((s) => `<div class="subtype-item"><strong>${s.t}</strong><code>${s.c}</code><span>${s.d}</span></div>`).join('');
-  document.getElementById('sylDetail').innerHTML = `
-    <div style="margin-bottom:10px;"><strong>${cur.lbl}:</strong> <span class="muted">${cur.summary}</span></div>
-    <div class="syl-grid">
-      <div class="subtype-list">${subHtml}</div>
-      <pre class="term">${cur.code}</pre>
-    </div>`;
-}
-
-// --- 1. Type Mutability & Pass-by-Object-Reference ---
-const TYPES = [
-  { name: 'list', mut: 'Mutable', syntax: '[1, 2, 3]', desc: 'Dynamic over-allocated array; O(1) append, unhashable.' },
-  { name: 'dict / defaultdict', mut: 'Mutable', syntax: '{"k": 1}', desc: 'Compact hash table preserving insertion order (3.7+).' },
-  { name: 'set / Counter', mut: 'Mutable', syntax: '{1, 2, 3}', desc: 'O(1) membership, union/intersection & frequency maps.' },
-  { name: 'tuple / namedtuple', mut: 'Immutable', syntax: '(1, "a")', desc: 'Fixed-size hashable record; safe as dict key.' },
-  { name: 'str / bytes', mut: 'Immutable', syntax: '"utf-8"', desc: 'Concatenation allocates new string; use "".join() in loops.' },
-  { name: '@dataclass(frozen=True, slots=True)', mut: 'Immutable', syntax: 'slots + hashable', desc: 'No per-instance __dict__, ~60% less RAM, safe value object.' },
-];
-let mutFilter = 'All';
-document.getElementById('mutTabs').innerHTML = ['All', 'Mutable', 'Immutable'].map((m) => `<button type="button" class="seg-btn ${m === 'All' ? 'active' : ''}" data-m="${m}">${m}</button>`).join('');
-document.getElementById('mutTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { mutFilter = b.dataset.m; renderTypes(); }));
-
-function renderTypes() {
-  document.getElementById('mutTabs').querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.m === mutFilter));
-  const list = mutFilter === 'All' ? TYPES : TYPES.filter((x) => x.mut === mutFilter);
-  document.getElementById('typeGrid').innerHTML = list.map((x) => `<div class="card"><strong>${x.name} (${x.mut})</strong><code>${x.syntax}</code><span>${x.desc}</span></div>`).join('');
-}
-
-function renderRefModel() {
-  const mode = document.getElementById('refMode').value;
-  let svg = '';
-  if (mode === 'alias') {
-    svg = `<svg viewBox="0 0 720 110">
-      <rect x="20" y="16" width="120" height="32" rx="6" fill="rgba(56,189,248,0.18)" stroke="var(--accent)"/><text x="80" y="36" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">name: a</text>
-      <rect x="20" y="62" width="120" height="32" rx="6" fill="rgba(244,114,182,0.18)" stroke="#f472b6"/><text x="80" y="82" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">name: b = a</text>
-      <line x1="140" y1="32" x2="290" y2="52" stroke="var(--accent)" stroke-width="2"/><line x1="140" y1="78" x2="290" y2="58" stroke="#f472b6" stroke-width="2"/>
-      <rect x="295" y="25" width="390" height="60" rx="8" fill="rgba(52,211,153,0.14)" stroke="var(--accent-2)" stroke-width="2"/>
-      <text x="490" y="49" text-anchor="middle" fill="var(--accent-2)" font-size="13" font-weight="800">Same List Object: [1, 2, 3, 4]</text>
-      <text x="490" y="70" text-anchor="middle" fill="var(--muted)" font-size="11">Mutating b.append(4) mutates a too! (id(a) == id(b))</text>
-    </svg>`;
-  } else if (mode === 'copy') {
-    svg = `<svg viewBox="0 0 720 110">
-      <rect x="20" y="16" width="120" height="32" rx="6" fill="rgba(56,189,248,0.18)" stroke="var(--accent)"/><text x="80" y="36" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">name: a</text>
-      <rect x="20" y="62" width="120" height="32" rx="6" fill="rgba(52,211,153,0.18)" stroke="var(--accent-2)"/><text x="80" y="82" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">b = a.copy()</text>
-      <line x1="140" y1="32" x2="290" y2="32" stroke="var(--accent)" stroke-width="2"/><line x1="140" y1="78" x2="290" y2="78" stroke="var(--accent-2)" stroke-width="2"/>
-      <rect x="295" y="14" width="390" height="36" rx="7" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="490" y="37" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">List Object #1 (unchanged): [1, 2, 3]</text>
-      <rect x="295" y="60" width="390" height="36" rx="7" fill="rgba(52,211,153,0.14)" stroke="var(--accent-2)"/><text x="490" y="83" text-anchor="middle" fill="var(--accent-2)" font-size="12.5" font-weight="700">List Object #2 (independent): [1, 2, 3, 4] (id(a) != id(b))</text>
-    </svg>`;
+      <rect x="265" y="74" width="230" height="50" rx="10" fill="rgba(52,211,153,0.14)" stroke="var(--accent-2)" stroke-width="1.8"/>
+      <rect x="275" y="84" width="66" height="30" rx="5" fill="#fbbf24"/><text x="308" y="103" text-anchor="middle" fill="#0b1020" font-size="11.5" font-weight="800">score</text>
+      <text x="362" y="104" fill="var(--accent-2)" font-size="14" font-weight="800">→</text>
+      <text x="435" y="104" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="800">${score}</text>`;
+    code = `name = input("Your name: ")   # Mailbox receives "${name}"\nscore = ${score}\nprint(f"Hi ${name}! Score: ${score}")`;
+  } else if (mode === 'shared') {
+    boxesSvg = `
+      <rect x="265" y="16" width="84" height="32" rx="6" fill="#fbbf24"/><text x="307" y="36" text-anchor="middle" fill="#0b1020" font-size="11.5" font-weight="800">a</text>
+      <rect x="265" y="76" width="84" height="32" rx="6" fill="#f472b6"/><text x="307" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">b = a</text>
+      <line x1="349" y1="32" x2="395" y2="56" stroke="#fbbf24" stroke-width="2.2"/><line x1="349" y1="92" x2="395" y2="68" stroke="#f472b6" stroke-width="2.2"/>
+      <rect x="395" y="22" width="130" height="80" rx="10" fill="rgba(52,211,153,0.16)" stroke="var(--accent-2)" stroke-width="2"/>
+      <text x="460" y="54" text-anchor="middle" fill="var(--accent-2)" font-size="12.5" font-weight="800">[1, 2, 99]</text>
+      <text x="460" y="78" text-anchor="middle" fill="var(--muted)" font-size="10">Same toy box!</text>`;
+    code = `a = [1, 2]\nb = a          # Two sticky notes on the SAME box!\nb.append(99)\nprint(a)       # [1, 2, 99] — a changed too!`;
   } else {
-    svg = `<svg viewBox="0 0 720 110">
-      <rect x="20" y="16" width="120" height="32" rx="6" fill="rgba(56,189,248,0.18)" stroke="var(--accent)"/><text x="80" y="36" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">name: x</text>
-      <rect x="20" y="62" width="120" height="32" rx="6" fill="rgba(251,191,36,0.18)" stroke="#fbbf24"/><text x="80" y="82" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">y += 1 (rebinds)</text>
-      <line x1="140" y1="32" x2="290" y2="32" stroke="var(--accent)" stroke-width="2"/><line x1="140" y1="78" x2="290" y2="78" stroke="#fbbf24" stroke-width="2"/>
-      <rect x="295" y="14" width="390" height="36" rx="7" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="490" y="37" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">int(10) — Immutable Object kept by x</text>
-      <rect x="295" y="60" width="390" height="36" rx="7" fill="rgba(251,191,36,0.14)" stroke="#fbbf24"/><text x="490" y="83" text-anchor="middle" fill="#d97706" font-size="12.5" font-weight="700">New int(11) created &amp; bound to y (x stays 10!)</text>
-    </svg>`;
+    boxesSvg = `
+      <rect x="265" y="16" width="76" height="32" rx="6" fill="#fbbf24"/><text x="303" y="36" text-anchor="middle" fill="#0b1020" font-size="11.5" font-weight="800">a</text>
+      <rect x="265" y="76" width="76" height="32" rx="6" fill="var(--accent-2)"/><text x="303" y="96" text-anchor="middle" fill="#0b1020" font-size="11" font-weight="800">b.copy()</text>
+      <line x1="341" y1="32" x2="385" y2="32" stroke="#fbbf24" stroke-width="2"/><line x1="341" y1="92" x2="385" y2="92" stroke="var(--accent-2)" stroke-width="2"/>
+      <rect x="385" y="14" width="140" height="36" rx="8" fill="rgba(56,189,248,0.15)" stroke="var(--accent)"/><text x="455" y="36" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Box 1: [1, 2]</text>
+      <rect x="385" y="74" width="140" height="36" rx="8" fill="rgba(52,211,153,0.15)" stroke="var(--accent-2)"/><text x="455" y="96" text-anchor="middle" fill="var(--accent-2)" font-size="12" font-weight="700">Box 2: [1, 2, 99]</text>`;
+    code = `a = [1, 2]\nb = a.copy()   # Brand-new second box!\nb.append(99)\nprint(a, b)    # [1, 2] and [1, 2, 99] safely separated!`;
   }
-  document.getElementById('refChart').innerHTML = svg;
-}
 
-function renderCollections() {
-  const raw = document.getElementById('colInput').value.split(',').map((s) => Number(s.trim())).filter(Number.isFinite);
-  const tgt = Number(document.getElementById('bisectTarget').value || 0);
-  const counts = {}; raw.forEach((v) => { counts[v] = (counts[v] || 0) + 1; });
-  const dedup = []; const seen = new Set();
-  raw.forEach((v) => { if (!seen.has(v)) { seen.add(v); dedup.push(v); } });
-  const deque4 = raw.slice(-4);
-  const sorted = [...raw].sort((a, b) => a - b);
-  let lo = 0, hi = sorted.length;
-  while (lo < hi) { const mid = (lo + hi) >> 1; if (sorted[mid] < tgt) lo = mid + 1; else hi = mid; }
-  document.getElementById('colStage').innerHTML = `
-    <div><strong>Order-Preserving Dedup:</strong> ${dedup.map((v) => `<span class="pill">${v}</span>`).join('')}</div>
-    <div style="margin-top:6px;"><strong>Counter Frequencies:</strong> ${Object.entries(counts).map(([k, v]) => `<span class="pill">${k}: ${v}x</span>`).join('')}</div>
-    <div style="margin-top:6px;"><strong>deque(maxlen=4):</strong> [${deque4.join(', ')}]</div>
-    <div style="margin-top:6px;"><strong>bisect_left(sorted, ${tgt}):</strong> insert index <span class="pill hit">${lo}</span> in [${sorted.join(', ')}]</div>`;
-}
-
-function renderSlots() {
-  const n = Number(document.getElementById('slotN').value);
-  document.getElementById('slotNVal').textContent = n.toLocaleString();
-  const dictMb = (n * 168) / (1024 * 1024), slotMb = (n * 56) / (1024 * 1024);
-  const maxMb = Math.max(dictMb, 1), wDict = (dictMb / maxMb) * 320, wSlot = (slotMb / maxMb) * 320;
-  document.getElementById('slotChart').innerHTML = `<svg viewBox="0 0 480 96">
-    <text x="8" y="24" fill="var(--muted)" font-size="11">Regular Class (__dict__): ${dictMb.toFixed(2)} MB</text>
-    <rect x="8" y="30" width="${wDict.toFixed(1)}" height="16" rx="4" fill="#f472b6"/>
-    <text x="8" y="66" fill="var(--muted)" font-size="11">@dataclass(slots=True): ${slotMb.toFixed(2)} MB</text>
-    <rect x="8" y="72" width="${wSlot.toFixed(1)}" height="16" rx="4" fill="var(--accent-2)"/>
+  document.getElementById('ioSvg').innerHTML = `<svg viewBox="0 0 880 138">
+    <rect x="12" y="22" width="185" height="92" rx="10" fill="rgba(56,189,248,0.1)" stroke="var(--accent)"/>
+    <text x="104" y="48" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Keyboard Mailbox</text>
+    <text x="104" y="70" text-anchor="middle" fill="var(--text)" font-size="11.5">input() → "${name}"</text>
+    <text x="104" y="92" text-anchor="middle" fill="var(--muted)" font-size="10">(Always gives text str!)</text>
+    <line x1="197" y1="68" x2="258" y2="68" stroke="var(--accent-2)" stroke-width="2.2"/>
+    ${boxesSvg}
+    <line x1="532" y1="68" x2="592" y2="68" stroke="var(--accent)" stroke-width="2.2"/>
+    <rect x="592" y="22" width="272" height="92" rx="10" fill="#070b16" stroke="var(--accent-2)" stroke-width="1.6"/>
+    <text x="728" y="48" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">Screen Megaphone (print)</text>
+    <text x="728" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700">Hi ${name}! Score: ${score}</text>
   </svg>`;
-  document.getElementById('slotMeta').innerHTML = `<strong>Memory Saved:</strong> ${(dictMb - slotMb).toFixed(2)} MB (${((1 - slotMb / dictMb) * 100).toFixed(0)}% smaller!) · Zero per-instance <code>__dict__</code> allocated.`;
+  document.getElementById('ioCode').textContent = code;
 }
 
-function renderRetry() {
-  const maxAtt = Number(document.getElementById('retMax').value), fails = Number(document.getElementById('retFail').value);
-  document.getElementById('retMaxVal').textContent = String(maxAtt);
-  document.getElementById('retFailVal').textContent = String(fails);
-  const totalRun = Math.min(maxAtt, fails + 1), succeeded = fails < maxAtt;
-  const boxes = [];
-  for (let a = 1; a <= totalRun; a++) {
-    const ok = a === fails + 1 && succeeded, x = 16 + (a - 1) * 86;
-    boxes.push(`<rect x="${x}" y="22" width="72" height="44" rx="6" fill="${ok ? 'rgba(52,211,153,0.22)' : 'rgba(244,114,182,0.2)'}" stroke="${ok ? 'var(--accent-2)' : '#f472b6'}" stroke-width="1.8"/><text x="${x + 36}" y="42" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">Try #${a}</text><text x="${x + 36}" y="58" text-anchor="middle" fill="${ok ? 'var(--accent-2)' : '#f472b6'}" font-size="10">${ok ? 'OK ✓' : 'ERR ✗'}</text>`);
+// --- 2. Operators (All 7 Types) + Data Types & Keywords ---
+const OP_TYPES = [
+  { id: 'arith', lbl: '1. Arithmetic' },
+  { id: 'cmp', lbl: '2. Comparison' },
+  { id: 'log', lbl: '3. Logical' },
+  { id: 'assign', lbl: '4. Assignment' },
+  { id: 'bit', lbl: '5. Bitwise' },
+  { id: 'ident', lbl: '6. Identity (is)' },
+  { id: 'mem', lbl: '7. Membership (in)' },
+];
+let activeOp = 'arith';
+
+function renderOps() {
+  document.getElementById('opTabs').innerHTML = OP_TYPES.map((o) => `<button type="button" class="seg-btn ${o.id === activeOp ? 'active' : ''}" data-id="${o.id}">${o.lbl}</button>`).join('');
+  document.getElementById('opTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { activeOp = b.dataset.id; renderOps(); }));
+
+  const a = Number(document.getElementById('opA').value), b = Number(document.getElementById('opB').value);
+  document.getElementById('opAVal').textContent = String(a);
+  document.getElementById('opBVal').textContent = String(b);
+
+  const cards = (items) => items.map(([title, val, col], i) => {
+    const x = 14 + i * 218;
+    return `<rect x="${x}" y="12" width="204" height="72" rx="10" fill="var(--surface-2)" stroke="${col}" stroke-width="1.6"/>
+      <text x="${x + 102}" y="38" text-anchor="middle" fill="${col}" font-size="12" font-weight="800">${title}</text>
+      <text x="${x + 102}" y="64" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">${val}</text>`;
+  }).join('');
+
+  let svg = '', note = '';
+  if (activeOp === 'arith') {
+    svg = cards([
+      [`${a} + ${b} (Add)`, `${a + b}`, 'var(--accent)'],
+      [`${a} / ${b} (Exact ÷)`, `${(a / b).toFixed(2)}`, 'var(--accent-2)'],
+      [`${a} // ${b} (Whole ÷)`, `${Math.floor(a / b)}`, '#fbbf24'],
+      [`${a} % ${b} (Leftover)`, `${a % b}`, '#f472b6'],
+    ]);
+    note = `<strong>Arithmetic Calculator:</strong> <code>//</code> gives whole slices (<code>${Math.floor(a / b)}</code>), <code>%</code> gives leftover remainder (<code>${a % b}</code>), and <code>${a} ** ${b}</code> = <code>${a ** b}</code>!`;
+  } else if (activeOp === 'cmp') {
+    svg = cards([
+      [`${a} == ${b} (Same?)`, `${a === b ? 'True ✓' : 'False ✗'}`, 'var(--accent)'],
+      [`${a} != ${b} (Different?)`, `${a !== b ? 'True ✓' : 'False ✗'}`, 'var(--accent-2)'],
+      [`${a} > ${b} (Bigger?)`, `${a > b ? 'True ✓' : 'False ✗'}`, '#fbbf24'],
+      [`${a} <= ${b} (At most?)`, `${a <= b ? 'True ✓' : 'False ✗'}`, '#f472b6'],
+    ]);
+    note = `<strong>Balance Scale (Comparison):</strong> Always answers <code>True</code> or <code>False</code>—perfect inside <code>if</code> conditions!`;
+  } else if (activeOp === 'log') {
+    const c1 = a > 5, c2 = b < 5;
+    svg = cards([
+      [`A>5 is ${c1}`, `B<5 is ${c2}`, 'var(--accent)'],
+      [`(A>5) and (B<5)`, `${c1 && c2 ? 'True ✓' : 'False'}`, 'var(--accent-2)'],
+      [`(A>5) or (B<5)`, `${c1 || c2 ? 'True ✓' : 'False'}`, '#fbbf24'],
+      [`not (A>5)`, `${!c1 ? 'True ✓' : 'False'}`, '#f472b6'],
+    ]);
+    note = `<strong>Traffic Rule Combiner:</strong> <code>and</code> needs BOTH True; <code>or</code> needs at least ONE True; <code>not</code> flips True ↔ False.`;
+  } else if (activeOp === 'assign') {
+    svg = cards([
+      [`score = ${a}`, `Starts at ${a}`, 'var(--accent)'],
+      [`score += ${b}`, `Now ${a + b}`, 'var(--accent-2)'],
+      [`score *= ${b}`, `If ×: ${a * b}`, '#fbbf24'],
+      [`Walrus (n := ${a})`, `Assigns inline!`, '#f472b6'],
+    ]);
+    note = `<strong>Update Sticky Note Shortcut:</strong> <code>score += ${b}</code> is clean shorthand for <code>score = score + ${b}</code>.`;
+  } else if (activeOp === 'bit') {
+    const bA = a.toString(2).padStart(4, '0'), bB = b.toString(2).padStart(4, '0');
+    svg = cards([
+      [`${a} in bits`, bA, 'var(--accent)'],
+      [`${b} in bits`, bB, 'var(--accent-2)'],
+      [`${a} & ${b} (AND)`, `${(a & b).toString(2).padStart(4, '0')} (${a & b})`, '#fbbf24'],
+      [`${a} | ${b} (OR)`, `${(a | b).toString(2).padStart(4, '0')} (${a | b})`, '#f472b6'],
+    ]);
+    note = `<strong>Bitwise Light Switches:</strong> Compares each <code>0/1</code> bit side-by-side (used for flags & hardware permissions).`;
+  } else if (activeOp === 'ident') {
+    svg = cards([
+      [`x = [1, 2]`, `Box #101`, 'var(--accent)'],
+      [`y = [1, 2]`, `Box #202 (twin!)`, '#fbbf24'],
+      [`x == y (Same inside?)`, `True ✓`, 'var(--accent-2)'],
+      [`x is y (Same box?)`, `False ✗ (different!)`, '#f472b6'],
+    ]);
+    note = `<strong>Identity (<code>is</code>):</strong> Two identical backpacks hold the same toys (<code>==</code> is True), but they are two separate bags (<code>is</code> is False)! Always use <code>is None</code>.`;
+  } else {
+    const bag = [2, 5, 7, 10];
+    svg = cards([
+      [`Toy Bag`, `[2, 5, 7, 10]`, 'var(--accent)'],
+      [`${a} in bag?`, `${bag.includes(a) ? 'True ✓' : 'False ✗'}`, 'var(--accent-2)'],
+      [`${b} not in bag?`, `${!bag.includes(b) ? 'True ✓' : 'False ✗'}`, '#fbbf24'],
+      [`"py" in "python"`, `True ✓`, '#f472b6'],
+    ]);
+    note = `<strong>Membership (<code>in</code>):</strong> Checks if a value lives inside a list, string, set, or dictionary keys!`;
   }
-  document.getElementById('retChart').innerHTML = `<svg viewBox="0 0 460 84">${boxes.join('')}</svg>`;
-  document.getElementById('retMeta').innerHTML = succeeded
-    ? `<span class="pill hit">Recovered on Attempt #${fails + 1}!</span> Total retries = ${fails}.`
-    : `<span class="pill err">Exhausted max_attempts=${maxAtt}!</span> Wrapper re-raises <code>last_err</code>.`;
+  document.getElementById('opSvg').innerHTML = `<svg viewBox="0 0 886 96">${svg}</svg>`;
+  document.getElementById('opNote').innerHTML = note;
 }
 
-function renderConcurrency() {
-  const n = Number(document.getElementById('genNInput').value), wLimit = Number(document.getElementById('semInput').value);
-  document.getElementById('genNVal').textContent = String(n);
-  document.getElementById('semVal').textContent = String(wLimit);
-  const w = 440, h = 140, pad = 22, waves = Math.ceil(n / wLimit);
-  const bw = (w - pad * 2) / waves, bh = (h - pad * 2) / wLimit;
-  let rects = '';
-  for (let i = 0; i < n; i++) {
-    const col = Math.floor(i / wLimit), row = i % wLimit;
-    rects += `<rect x="${(pad + col * bw + 3).toFixed(1)}" y="${(pad + row * bh + 3).toFixed(1)}" width="${Math.max(8, bw - 6).toFixed(1)}" height="${Math.max(10, bh - 6).toFixed(1)}" rx="4" fill="rgba(56,189,248,0.28)" stroke="var(--accent)" />`;
+const DATA_TYPES = [
+  { grp: 'Types', name: '1. Numeric (int, float, complex)', mut: 'Immutable', syntax: '42, 3.14, 2+3j', desc: 'Whole counting numbers, decimals, and scientific numbers.' },
+  { grp: 'Types', name: '2. Sequence (str, tuple, range, list)', mut: 'Mutable (list)', syntax: '"hi", (1,2), [1,2]', desc: 'str & tuple stay locked; list lets you append & change.' },
+  { grp: 'Types', name: '3. Mapping (dict)', mut: 'Mutable', syntax: '{"Maya": 95}', desc: 'Labelled phonebook lockers (key → value).' },
+  { grp: 'Types', name: '4. Unique Bag (set, frozenset)', mut: 'Mutable (set)', syntax: '{"py", "sql"}', desc: 'Automatically throws away duplicates!' },
+  { grp: 'Types', name: '5. Boolean & None (bool, NoneType)', mut: 'Immutable', syntax: 'True, False, None', desc: 'Yes/No light switches & "nothing here yet".' },
+  { grp: 'Types', name: '6. Binary (bytes, bytearray)', mut: 'Immutable (bytes)', syntax: 'b"raw"', desc: 'Raw file/image bytes sent over networks.' },
+  { grp: 'Keywords', name: 'Control & Loop Keywords', mut: 'Reserved', syntax: 'if elif else for while break continue pass', desc: 'Steer program roads & conveyor belts.' },
+  { grp: 'Keywords', name: 'Function, Error & Scope Keywords', mut: 'Reserved', syntax: 'def return yield lambda class try except finally with', desc: 'Build vending machines, blueprints & safety nets.' },
+];
+let dtGrp = 'Types';
+function renderDataTypes() {
+  document.getElementById('dtTabs').innerHTML = ['Types', 'Keywords', 'All'].map((g) => `<button type="button" class="seg-btn ${g === dtGrp ? 'active' : ''}" data-g="${g}">${g}</button>`).join('');
+  document.getElementById('dtTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { dtGrp = b.dataset.g; renderDataTypes(); }));
+  const list = dtGrp === 'All' ? DATA_TYPES : DATA_TYPES.filter((x) => x.grp === dtGrp);
+  document.getElementById('dtGrid').innerHTML = list.map((x) => {
+    const isMut = x.mut.startsWith('Mutable');
+    return `<div class="card"><span class="pill ${isMut ? 'mut' : 'immut'}">${x.mut}</span><strong>${x.name}</strong><code>${x.syntax}</code><span>${x.desc}</span></div>`;
+  }).join('');
+}
+
+// --- 3A. Conditionals: Forked Roads ---
+function renderRoad() {
+  const s = Number(document.getElementById('roadScore').value);
+  document.getElementById('roadScoreVal').textContent = String(s);
+  const pathA = s >= 90, pathB = s >= 70 && s < 90, pathC = s < 70;
+  const col = (on) => (on ? 'var(--accent-2)' : 'rgba(148,163,184,0.28)');
+  document.getElementById('roadSvg').innerHTML = `<svg viewBox="0 0 430 165">
+    <rect x="10" y="64" width="95" height="38" rx="8" fill="rgba(56,189,248,0.16)" stroke="var(--accent)"/><text x="57" y="87" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="800">score = ${s}</text>
+    <path d="M105 83 L165 30 L260 30" fill="none" stroke="${col(pathA)}" stroke-width="${pathA ? 3.5 : 1.8}"/>
+    <path d="M105 83 L260 83" fill="none" stroke="${col(pathB)}" stroke-width="${pathB ? 3.5 : 1.8}"/>
+    <path d="M105 83 L165 135 L260 135" fill="none" stroke="${col(pathC)}" stroke-width="${pathC ? 3.5 : 1.8}"/>
+    <rect x="260" y="12" width="160" height="34" rx="7" fill="${pathA ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathA)}"/><text x="340" y="33" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">if ≥90: Gold Trophy A</text>
+    <rect x="260" y="65" width="160" height="34" rx="7" fill="${pathB ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathB)}"/><text x="340" y="86" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">elif ≥70: Silver Star B</text>
+    <rect x="260" y="118" width="160" height="34" rx="7" fill="${pathC ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${col(pathC)}"/><text x="340" y="139" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">else: Keep Practicing!</text>
+  </svg>`;
+  document.getElementById('roadCode').textContent = `if score >= 90:\n    badge = "Gold Trophy A"   ${pathA ? '# <-- Took this road!' : ''}\nelif score >= 70:\n    badge = "Silver Star B"   ${pathB ? '# <-- Took this road!' : ''}\nelse:\n    badge = "Keep Practicing!" ${pathC ? '# <-- Took this road!' : ''}`;
+}
+
+// --- 3B. Loops: Conveyor Belt ---
+const BELT = ['🍎 Apple', '🥦 Broccoli', '🍌 Banana', '🍪 Cookie', '🍇 Grapes'];
+let beltIdx = 0, skipBroccoli = true;
+function renderLoop() {
+  const boxes = BELT.map((item, i) => {
+    const x = 14 + i * 82, active = i === beltIdx;
+    const isSkip = skipBroccoli && i === 1, isBreak = i === 3;
+    const stroke = active ? '#fbbf24' : isBreak ? '#f472b6' : isSkip ? 'var(--muted)' : 'var(--accent)';
+    return `<rect x="${x}" y="38" width="74" height="58" rx="8" fill="${active ? 'rgba(251,191,36,0.2)' : 'var(--surface-2)'}" stroke="${stroke}" stroke-width="${active ? 2.5 : 1.3}"/>
+      <text x="${x + 37}" y="64" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${item}</text>
+      <text x="${x + 37}" y="84" text-anchor="middle" fill="${isBreak ? '#f472b6' : 'var(--muted)'}" font-size="9">${isBreak ? 'break!' : isSkip ? 'continue' : 'keep'}</text>`;
+  }).join('');
+  const scanX = 51 + beltIdx * 82;
+  document.getElementById('loopSvg').innerHTML = `<svg viewBox="0 0 430 120">
+    <polygon points="${scanX - 7},14 ${scanX + 7},14 ${scanX},28" fill="#fbbf24"/>
+    <line x1="10" y1="104" x2="420" y2="104" stroke="var(--muted)" stroke-width="3" stroke-dasharray="8 5"/>
+    ${boxes}
+  </svg>`;
+  const cur = BELT[beltIdx];
+  const msg = beltIdx === 1 && skipBroccoli
+    ? `At <b>${cur}</b>: Hit <code>continue</code>! Conveyor skips straight to Banana.`
+    : beltIdx === 3
+      ? `At <b>${cur}</b>: Hit <code>break</code>! Emergency stop exits the loop before Grapes!`
+      : `Scanner picked up <b>${cur}</b> (Step ${beltIdx + 1} of 5).`;
+  document.getElementById('loopNote').innerHTML = msg;
+}
+document.getElementById('loopNext').addEventListener('click', () => { beltIdx = beltIdx >= 3 ? 0 : beltIdx + 1; renderLoop(); });
+document.getElementById('loopSkip').addEventListener('click', () => { skipBroccoli = !skipBroccoli; renderLoop(); });
+document.getElementById('loopReset').addEventListener('click', () => { beltIdx = 0; renderLoop(); });
+
+// --- 4. Function Vending Machine (All 7 Function Types) ---
+const FN_TYPES = [
+  { id: 'def', lbl: '1. User def + Built-in' },
+  { id: 'args', lbl: '2. *args & **kwargs' },
+  { id: 'lam', lbl: '3. lambda (1-liner)' },
+  { id: 'rec', lbl: '4. Recursion' },
+  { id: 'gen', lbl: '5. Generator (yield)' },
+  { id: 'dec', lbl: '6. @Decorator' },
+];
+let activeFn = 'def';
+function renderFn() {
+  document.getElementById('fnTabs').innerHTML = FN_TYPES.map((f) => `<button type="button" class="seg-btn ${f.id === activeFn ? 'active' : ''}" data-id="${f.id}">${f.lbl}</button>`).join('');
+  document.getElementById('fnTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { activeFn = b.dataset.id; renderFn(); }));
+
+  const fruit = document.getElementById('fnFruit').value, cups = Number(document.getElementById('fnCups').value);
+  document.getElementById('fnCupsVal').textContent = String(cups);
+  const emoji = fruit.split(' ')[0];
+
+  let gearTitle = `def make_juice(fruit="${emoji}", cups=${cups}):`;
+  let outputTxt = `${emoji.repeat(cups)} ${cups}x Fresh Juice!`;
+  let code = `def make_juice(fruit: str, cups: int = 1) -> str:\n    return f"{cups}x {fruit} Fresh Juice!"\n\nprint(make_juice("${emoji}", cups=${cups}))  # Built-in print() + len()`;
+
+  if (activeFn === 'args') {
+    gearTitle = 'def pizza(size, *toppings, **notes):';
+    outputTxt = `Packed ("olives", "corn") + {hot: True}`;
+    code = `def order_snack(main, *extras, **notes):\n    return f"{main} + {extras} | {notes}"\n\norder_snack("${fruit}", "Mint", "Ice", cups=${cups})`;
+  } else if (activeFn === 'lam') {
+    gearTitle = 'double = lambda x: x * 2';
+    outputTxt = `${cups} → instant ${cups * 2}!`;
+    code = `double = lambda n: n * 2\nprint(double(${cups}))   # ${cups * 2} — mini 1-line pocket calculator!`;
+  } else if (activeFn === 'rec') {
+    gearTitle = 'Nesting Dolls: countdown(n)';
+    outputTxt = Array.from({ length: cups }, (_, i) => cups - i).join(' → ') + ' → Go!';
+    code = `def countdown(n: int) -> None:\n    if n == 0: return\n    print(n)\n    countdown(n - 1)   # Calls smaller copy of itself!`;
+  } else if (activeFn === 'gen') {
+    gearTitle = 'Dispenser: yield cup_i';
+    outputTxt = `Yields 1 ${emoji} cup at a time (O(1) RAM!)`;
+    code = `def pour_cups(n: int):\n    for i in range(1, n + 1):\n        yield f"Cup #{i} ${emoji}"   # Pauses until next()!`;
+  } else if (activeFn === 'dec') {
+    gearTitle = '@gift_wrap around make_juice';
+    outputTxt = `⏰ Timer + ${emoji.repeat(cups)} Juice!`;
+    code = `@log_time   # Gift-wraps make_juice without changing its body!\ndef make_juice():\n    return "${cups}x ${emoji} Juice"`;
   }
-  document.getElementById('concChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}">${rects}</svg>`;
-  document.getElementById('concMeta').innerHTML = `<strong>List RAM:</strong> ~${n * 8 + 56} B · <strong>Generator RAM:</strong> ~208 B (<code>O(1)</code>) · <strong>Semaphore Waves:</strong> ${waves} (${wLimit}/wave).`;
+
+  document.getElementById('fnSvg').innerHTML = `<svg viewBox="0 0 880 120">
+    <rect x="14" y="22" width="215" height="74" rx="10" fill="rgba(56,189,248,0.12)" stroke="var(--accent)"/>
+    <text x="121" y="50" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Inputs (Ingredients)</text>
+    <text x="121" y="74" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">${fruit} · ${cups} cups</text>
+    <line x1="229" y1="59" x2="290" y2="59" stroke="var(--accent-2)" stroke-width="2.4"/>
+    <rect x="290" y="12" width="295" height="94" rx="12" fill="rgba(251,191,36,0.13)" stroke="#fbbf24" stroke-width="2"/>
+    <text x="437" y="46" text-anchor="middle" fill="#d97706" font-size="12" font-weight="800">⚙ Vending Machine</text>
+    <text x="437" y="74" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">${gearTitle}</text>
+    <line x1="585" y1="59" x2="646" y2="59" stroke="var(--accent-2)" stroke-width="2.4"/>
+    <rect x="646" y="22" width="220" height="74" rx="10" fill="rgba(52,211,153,0.15)" stroke="var(--accent-2)" stroke-width="1.8"/>
+    <text x="756" y="50" text-anchor="middle" fill="var(--accent-2)" font-size="12" font-weight="800">Output (return / yield)</text>
+    <text x="756" y="74" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">${outputTxt}</text>
+  </svg>`;
+  document.getElementById('fnCode').textContent = code;
 }
 
-function renderResult() {
-  const rawId = document.getElementById('resId').value.trim(), rawDur = document.getElementById('resDur').value.trim(), status = document.getElementById('resStat').value;
-  const okStatuses = new Set(['pending', 'running', 'succeeded', 'failed']), durNum = Number(rawDur);
-  let html = '';
-  if (!rawId) html = `<span class="pill err">Result.err(SchemaError)</span> <code>job_id must be a non-empty string</code>`;
-  else if (rawDur === 'True' || rawDur === 'False' || !Number.isInteger(durNum) || rawDur === '' || durNum < 0) html = `<span class="pill err">Result.err(ValidationError)</span> <code>duration_ms must be non-negative int (bools rejected!)</code>`;
-  else if (!okStatuses.has(status)) html = `<span class="pill err">Result.err(ValidationError)</span> <code>unsupported status: '${status}'</code>`;
-  else html = `<span class="pill hit">Result.ok(JobMetric)</span> <code>JobMetric(job_id='${rawId}', duration_ms=${durNum}, status='${status}')</code>`;
-  document.getElementById('resOut').innerHTML = html;
+// --- 5. String Index Train + 5 Toy Box Containers ---
+function renderDS() {
+  const word = (document.getElementById('strWord').value || 'PYTHON').toUpperCase().slice(0, 8);
+  const startSlider = document.getElementById('strStart'), stopSlider = document.getElementById('strStop');
+  startSlider.max = String(word.length); stopSlider.max = String(word.length);
+  const start = Math.min(word.length, Number(startSlider.value)), stop = Math.min(word.length, Number(stopSlider.value));
+  document.getElementById('strStartVal').textContent = String(start);
+  document.getElementById('strStopVal').textContent = String(stop);
+
+  const cw = 68, ox = Math.max(18, (880 - word.length * cw) / 2);
+  const cars = [...word].map((ch, i) => {
+    const x = ox + i * cw, hit = i >= start && i < stop;
+    return `<text x="${x + 30}" y="22" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">${i}</text>
+      <rect x="${x}" y="30" width="60" height="44" rx="7" fill="${hit ? 'rgba(52,211,153,0.24)' : 'var(--surface-2)'}" stroke="${hit ? 'var(--accent-2)' : 'var(--border)'}" stroke-width="${hit ? 2.2 : 1.2}"/>
+      <text x="${x + 30}" y="58" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="800">${ch}</text>
+      <text x="${x + 30}" y="92" text-anchor="middle" fill="var(--muted)" font-size="10.5">${i - word.length}</text>`;
+  }).join('');
+  document.getElementById('strSvg').innerHTML = `<svg viewBox="0 0 880 104">${cars}</svg>`;
+  document.getElementById('strNote').innerHTML = `<code>"${word}"[${start}:${stop}]</code> → <strong>"${word.slice(start, stop)}"</strong> (Starts at car <code>${start}</code> and stops right BEFORE car <code>${stop}</code>!)`;
+
+  const boxes = [
+    ['1. List [ ]', 'Shopping Cart (Editable)', '["🍎", "🍌", "🍎"]', 'var(--accent)'],
+    ['2. Tuple ( )', 'Locked Glass Box (Fixed)', '(40.7, -74.0)', '#fbbf24'],
+    ['3. Dict {k:v}', 'Labelled Lockers', '{"Maya": 98}', 'var(--accent-2)'],
+    ['4. Set { }', 'Magic No-Twins Bag', '{"⭐", "🚀"}', '#f472b6'],
+    ['5. Array ("i")', 'Tightly Packed Same Cans', 'array("i", [1,2,3])', '#a78bfa'],
+  ].map(([t, sub, ex, col], i) => {
+    const x = 10 + i * 174;
+    return `<rect x="${x}" y="8" width="164" height="92" rx="10" fill="var(--surface-2)" stroke="${col}" stroke-width="1.6"/>
+      <text x="${x + 82}" y="32" text-anchor="middle" fill="${col}" font-size="12" font-weight="800">${t}</text>
+      <text x="${x + 82}" y="54" text-anchor="middle" fill="var(--muted)" font-size="10">${sub}</text>
+      <text x="${x + 82}" y="78" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${ex}</text>`;
+  }).join('');
+  document.getElementById('dsBoxSvg').innerHTML = `<svg viewBox="0 0 880 108">${boxes}</svg>`;
 }
 
-function renderIntervals() {
-  const ivs = document.getElementById('ivPreset').value.split(',').map((p) => p.split('-').map(Number)).sort((a, b) => a[0] - b[0]);
-  const merged = [ivs[0].slice()];
-  for (let i = 1; i < ivs.length; i++) {
-    const prev = merged[merged.length - 1];
-    if (ivs[i][0] <= prev[1]) prev[1] = Math.max(prev[1], ivs[i][1]);
-    else merged.push(ivs[i].slice());
-  }
-  const maxX = Math.max(...ivs.flat(), 14), sx = (x) => 20 + (x / maxX) * 400;
-  const rawSvg = ivs.map(([a, b], i) => `<rect x="${sx(a).toFixed(1)}" y="${12 + i * 16}" width="${Math.max(4, sx(b) - sx(a)).toFixed(1)}" height="10" rx="3" fill="var(--accent)" opacity="0.75"/>`).join('');
-  const merSvg = merged.map(([a, b]) => `<rect x="${sx(a).toFixed(1)}" y="86" width="${Math.max(4, sx(b) - sx(a)).toFixed(1)}" height="16" rx="4" fill="var(--accent-2)"/><text x="${((sx(a) + sx(b)) / 2).toFixed(1)}" y="98" text-anchor="middle" fill="#0b1020" font-size="10" font-weight="800">[${a},${b}]</text>`).join('');
-  document.getElementById('ivChart').innerHTML = `<svg viewBox="0 0 440 112">${rawSvg}<line x1="20" y1="80" x2="420" y2="80" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3"/>${merSvg}</svg>`;
-  document.getElementById('ivMeta').innerHTML = `<strong>Merged Output (${merged.length}):</strong> ${merged.map(([a, b]) => `<span class="pill hit">[${a}, ${b}]</span>`).join('')}`;
+// --- 6A & 6B. OOP Cookie Factory & Safety Net ---
+const OOP_PILLARS = [
+  { id: 'cutter', lbl: 'Class → Objects', note: '<strong>Cookie Cutter Blueprint:</strong> Write <code>class Cookie</code> once, then stamp out unlimited real cookies!', svg: `<rect x="15" y="25" width="145" height="65" rx="9" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="87" y="54" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">Class: CookieCutter</text><text x="87" y="72" text-anchor="middle" fill="var(--muted)" font-size="9.5">Blueprint (__init__)</text><line x1="160" y1="57" x2="225" y2="38" stroke="var(--accent-2)" stroke-width="2"/><line x1="160" y1="57" x2="225" y2="78" stroke="#fbbf24" stroke-width="2"/><rect x="225" y="14" width="185" height="38" rx="8" fill="rgba(52,211,153,0.15)" stroke="var(--accent-2)"/><text x="317" y="38" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🍪 c1 = Cookie("Choco")</text><rect x="225" y="62" width="185" height="38" rx="8" fill="rgba(251,191,36,0.15)" stroke="#fbbf24"/><text x="317" y="86" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🍪 c2 = Cookie("Vanilla")</text>` },
+  { id: 'encap', lbl: '1. Encapsulation', note: '<strong>Locked Piggy Bank:</strong> Keeps <code>_balance</code> hidden inside so outside bugs can’t corrupt it directly.', svg: `<rect x="55" y="16" width="310" height="84" rx="12" fill="rgba(56,189,248,0.12)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="45" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="800">🔒 PiggyBank Object</text><text x="210" y="66" text-anchor="middle" fill="var(--text)" font-size="11">Safe inside: _balance = $50</text><text x="210" y="84" text-anchor="middle" fill="var(--accent-2)" font-size="10.5" font-weight="700">Use .deposit(10) gatekeeper only!</text>` },
+  { id: 'inher', lbl: '2. Inheritance', note: '<strong>Parent → Child Traits:</strong> <code>ElectricCar(Car)</code> gets <code>drive()</code> for free and adds <code>charge()</code>!', svg: `<rect x="25" y="24" width="150" height="66" rx="9" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="100" y="52" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">Parent: Car</text><text x="100" y="72" text-anchor="middle" fill="var(--muted)" font-size="10">.drive(), wheels=4</text><line x1="175" y1="57" x2="245" y2="57" stroke="var(--accent-2)" stroke-width="2.4"/><rect x="245" y="24" width="165" height="66" rx="9" fill="rgba(52,211,153,0.14)" stroke="var(--accent-2)"/><text x="327" y="52" text-anchor="middle" fill="var(--accent-2)" font-size="12" font-weight="800">Child: ElectricCar</text><text x="327" y="72" text-anchor="middle" fill="var(--text)" font-size="10">Inherits drive + .charge()</text>` },
+  { id: 'poly', lbl: '3. Polymorphism & 4. Abstraction', note: '<strong>One Button, Many Instruments:</strong> <code>pet.speak()</code> plays Woof for Dog & Meow for Cat—while hiding messy details (Abstraction).', svg: `<rect x="20" y="28" width="130" height="58" rx="9" fill="rgba(251,191,36,0.15)" stroke="#fbbf24"/><text x="85" y="61" text-anchor="middle" fill="#d97706" font-size="12" font-weight="800">pet.speak()</text><line x1="150" y1="57" x2="220" y2="34" stroke="var(--accent)" stroke-width="2"/><line x1="150" y1="57" x2="220" y2="80" stroke="#f472b6" stroke-width="2"/><rect x="220" y="14" width="185" height="36" rx="8" fill="var(--surface-2)" stroke="var(--accent)"/><text x="312" y="37" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🐶 Dog → "Woof!"</text><rect x="220" y="62" width="185" height="36" rx="8" fill="var(--surface-2)" stroke="#f472b6"/><text x="312" y="85" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">🐱 Cat → "Meow!"</text>` },
+];
+let activeOop = 'cutter';
+function renderOop() {
+  document.getElementById('oopTabs').innerHTML = OOP_PILLARS.map((o) => `<button type="button" class="seg-btn ${o.id === activeOop ? 'active' : ''}" data-id="${o.id}">${o.lbl}</button>`).join('');
+  document.getElementById('oopTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { activeOop = b.dataset.id; renderOop(); }));
+  const cur = OOP_PILLARS.find((o) => o.id === activeOop);
+  document.getElementById('oopSvg').innerHTML = `<svg viewBox="0 0 430 112">${cur.svg}</svg>`;
+  document.getElementById('oopNote').innerHTML = cur.note;
+}
+
+let excCrash = false;
+function renderExc() {
+  document.getElementById('excOkBtn').classList.toggle('active', !excCrash);
+  document.getElementById('excErrBtn').classList.toggle('active', excCrash);
+  document.getElementById('excSvg').innerHTML = `<svg viewBox="0 0 430 112">
+    <rect x="12" y="26" width="112" height="58" rx="8" fill="rgba(56,189,248,0.14)" stroke="var(--accent)"/><text x="68" y="51" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">try:</text><text x="68" y="68" text-anchor="middle" fill="var(--text)" font-size="11">${excCrash ? '10 / 0 💥' : '10 / 2 = 5.0'}</text>
+    <path d="M124 44 L182 32" stroke="${excCrash ? 'var(--muted)' : 'var(--accent-2)'}" stroke-width="${excCrash ? 1.2 : 2.8}"/>
+    <path d="M124 68 L182 82" stroke="${excCrash ? '#f472b6' : 'var(--muted)'}" stroke-width="${excCrash ? 2.8 : 1.2}"/>
+    <rect x="182" y="12" width="120" height="38" rx="7" fill="${!excCrash ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${!excCrash ? 'var(--accent-2)' : 'var(--border)'}"/><text x="242" y="35" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">else: Ok! ✓</text>
+    <rect x="182" y="62" width="120" height="38" rx="7" fill="${excCrash ? 'rgba(244,114,182,0.22)' : 'var(--surface-2)'}" stroke="${excCrash ? '#f472b6' : 'var(--border)'}"/><text x="242" y="85" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">except: Net! 🎪</text>
+    <line x1="302" y1="55" x2="334" y2="55" stroke="#fbbf24" stroke-width="2.2"/>
+    <rect x="334" y="26" width="84" height="58" rx="8" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/><text x="376" y="51" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">finally:</text><text x="376" y="68" text-anchor="middle" fill="var(--text)" font-size="10">Close file ✓</text>
+  </svg>`;
+  document.getElementById('excNote').innerHTML = excCrash
+    ? `<strong>Caught Safely!</strong> <code>except ZeroDivisionError:</code> caught the fall before returning <code>None</code>—then <code>finally:</code> still closed files!`
+    : `<strong>Smooth Landing!</strong> Zero errors → jumped cleanly into <code>else:</code> → then closed up inside <code>finally:</code>. Files use <code>with open("notes.txt", "r")</code>!`;
+}
+document.getElementById('excOkBtn').addEventListener('click', () => { excCrash = false; renderExc(); });
+document.getElementById('excErrBtn').addEventListener('click', () => { excCrash = true; renderExc(); });
+
+// --- 7. Databases (SQLite/MySQL vs MongoDB), Modules/Packages, DSA & GUI ---
+const ECO_VIEWS = [
+  {
+    id: 'dbs', lbl: 'Databases (SQLite · MySQL · MongoDB)',
+    svg: `<svg viewBox="0 0 880 132">
+      <rect x="14" y="14" width="405" height="104" rx="10" fill="rgba(56,189,248,0.1)" stroke="var(--accent)" stroke-width="1.6"/>
+      <text x="216" y="36" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">SQL Tables (sqlite3 built-in &amp; MySQL)</text>
+      <rect x="34" y="46" width="365" height="24" rx="4" fill="var(--surface)" stroke="var(--border)"/><text x="216" y="62" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">id | player | points (Strict Rows &amp; Columns)</text>
+      <rect x="34" y="76" width="365" height="28" rx="4" fill="var(--surface-2)"/><text x="216" y="94" text-anchor="middle" fill="var(--accent-2)" font-size="11">1  |  "Maya" |  120</text>
+      <rect x="460" y="14" width="405" height="104" rx="10" fill="rgba(52,211,153,0.1)" stroke="var(--accent-2)" stroke-width="1.6"/>
+      <text x="662" y="36" text-anchor="middle" fill="var(--accent-2)" font-size="12" font-weight="800">NoSQL Documents (MongoDB Collection)</text>
+      <rect x="480" y="46" width="365" height="58" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+      <text x="662" y="68" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">{"name": "Maya", "badges": ["⭐", "🚀"]}</text>
+      <text x="662" y="88" text-anchor="middle" fill="var(--muted)" font-size="10">Flexible JSON folders—every item can have extra fields!</text>
+    </svg>`,
+    code: 'import sqlite3\nwith sqlite3.connect(":memory:") as conn:\n    conn.execute("CREATE TABLE scores (player TEXT, points INT)")\n    conn.execute("INSERT INTO scores VALUES (?, ?)", ("Maya", 120))\n# For MySQL use %s placeholders · For MongoDB use col.insert_one({...})',
+  },
+  {
+    id: 'pkg', lbl: 'Modules, Packages & DSA Libraries',
+    svg: `<svg viewBox="0 0 880 120">
+      <rect x="14" y="14" width="265" height="92" rx="10" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"/><text x="146" y="44" text-anchor="middle" fill="#d97706" font-size="12" font-weight="800">🧰 Module (1 .py file)</text><text x="146" y="68" text-anchor="middle" fill="var(--text)" font-size="11">math_tools.py → import math_tools</text><text x="146" y="86" text-anchor="middle" fill="var(--muted)" font-size="10">Plus built-in math, random, json</text>
+      <rect x="305" y="14" width="265" height="92" rx="10" fill="rgba(56,189,248,0.1)" stroke="var(--accent)"/><text x="437" y="44" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">🗄️ Package (Folder + __init__.py)</text><text x="437" y="68" text-anchor="middle" fill="var(--text)" font-size="11">my_pkg/__init__.py + pyproject.toml</text><text x="437" y="86" text-anchor="middle" fill="var(--muted)" font-size="10">Install external tools with uv / pip</text>
+      <rect x="596" y="14" width="270" height="92" rx="10" fill="rgba(52,211,153,0.1)" stroke="var(--accent-2)"/><text x="731" y="44" text-anchor="middle" fill="var(--accent-2)" font-size="12" font-weight="800">⚡ DSA Libraries (Stdlib)</text><text x="731" y="68" text-anchor="middle" fill="var(--text)" font-size="11">Counter · deque · heapq · bisect</text><text x="731" y="86" text-anchor="middle" fill="var(--muted)" font-size="10">Fast queues, heaps &amp; binary search!</text>
+    </svg>`,
+    code: 'from collections import Counter, deque\nimport heapq, bisect\nprint(Counter(["🍎", "🍌", "🍎"]))  # Counter({"🍎": 2, "🍌": 1})',
+  },
+  {
+    id: 'gui', lbl: 'Python GUI (Tkinter · PyQt · Streamlit)',
+    svg: `<svg viewBox="0 0 880 120">
+      <rect x="24" y="12" width="380" height="96" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
+      <rect x="24" y="12" width="380" height="24" rx="8" fill="rgba(56,189,248,0.22)"/><text x="44" y="28" fill="var(--text)" font-size="10.5" font-weight="800">🪟 Tkinter Desktop Window</text>
+      <text x="214" y="58" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Hello Python GUI!</text>
+      <rect x="154" y="70" width="120" height="26" rx="6" fill="var(--accent-2)"/><text x="214" y="87" text-anchor="middle" fill="#0b1020" font-size="11" font-weight="800">Click Me!</text>
+      <rect x="440" y="14" width="420" height="92" rx="10" fill="rgba(244,114,182,0.1)" stroke="#f472b6"/>
+      <text x="650" y="42" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="800">Choose Your Python GUI Builder</text>
+      <text x="650" y="64" text-anchor="middle" fill="var(--text)" font-size="11">• Tkinter / CustomTkinter → Built-in / modern desktop windows</text>
+      <text x="650" y="84" text-anchor="middle" fill="var(--text)" font-size="11">• PyQt6 → Pro desktop apps  |  Streamlit → Web data apps</text>
+    </svg>`,
+    code: 'import tkinter as tk\n# root = tk.Tk(); root.title("My App")\n# tk.Button(root, text="Click Me!").pack(padx=20, pady=20)\n# root.mainloop()',
+  },
+];
+let activeEco = 'dbs';
+function renderEco() {
+  document.getElementById('ecoTabs').innerHTML = ECO_VIEWS.map((e) => `<button type="button" class="seg-btn ${e.id === activeEco ? 'active' : ''}" data-id="${e.id}">${e.lbl}</button>`).join('');
+  document.getElementById('ecoTabs').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => { activeEco = b.dataset.id; renderEco(); }));
+  const cur = ECO_VIEWS.find((e) => e.id === activeEco);
+  document.getElementById('ecoSvg').innerHTML = cur.svg;
+  document.getElementById('ecoCode').textContent = cur.code;
 }
 
 const REPO = 'https://github.com/amirthaganeshp/python-fundamentals/tree/main';
 const MODS = [
-  ['00_python_basics', '2 segmented .md guides + demo: I/O, Vars, 7 Operators, Keywords, Types, Conditionals, Loops & 7 Functions'],
-  ['01_data_structures', '3 .md guides + structures.py: Strings, Lists, Tuples, Dicts, Sets, Arrays, Deque & Bisect'],
-  ['02_oop_and_dataclasses', '2 .md guides + models.py: OOP 4 Pillars, Inheritance, Frozen slots dataclass, Protocol, ABC'],
-  ['03_iterators_generators_decorators', '2 .md guides + functional_tools.py: yield, @retry, contextlib'],
-  ['04_typing_and_error_handling', '2 .md guides + validation.py: try/except/finally, Result[T,E], TypedDict, Literal'],
-  ['05_files_json_csv_cli', '2 .md guides + etl_cli.py: File modes, pathlib CSV/JSON atomic writes & argparse'],
-  ['06_concurrency_and_async', '2 .md guides + workers.py: ThreadPoolExecutor & asyncio Semaphore'],
-  ['07_algorithms_and_testing', '2 .md guides + algorithms.py: Kahn Topo Sort, Merge Intervals, Pytest'],
-  ['08_databases_packages_and_gui', '2 .md guides: SQLite, MongoDB, MySQL, Packages, Modules, DSA Libs & Tkinter/PyQt/Streamlit GUI'],
+  ['Chapter 1 · Python Fundamentals', '🏷️ Sticky-Note Variables, I/O, 7 Operators, Keywords, Data Types, Roads (If/Match), Loops & 7 Functions', `${REPO}/01_python_fundamentals`],
+  ['Chapter 2 · Data Structures', '🚂 String Train Slicing + Lists, Tuples, Dictionaries, Sets & Arrays', `${REPO}/02_python_data_structures`],
+  ['Chapter 3 · OOP, Safety Nets & Files', '🍪 Cookie-Cutter Classes, 4 Pillars, try/except/finally & File Notebooks', `${REPO}/03_oop_errors_and_files`],
+  ['Chapter 4 · Databases, Packages, DSA & GUI', '🗄️ SQLite, MySQL, MongoDB, Modules/Packages, DSA Libs & Tkinter/PyQt/Streamlit', `${REPO}/04_databases_packages_and_gui`],
 ];
-document.getElementById('modGrid').innerHTML = MODS.map(([m, d]) => `<a class="card" href="${REPO}/${m}" target="_blank" rel="noopener"><strong>${m} ↗</strong><span>${d}</span></a>`).join('');
+document.getElementById('modGrid').innerHTML = MODS.map(([m, d, url]) => `<a class="card" href="${url}" target="_blank" rel="noopener"><strong>${m} ↗</strong><span>${d}</span></a>`).join('');
 
-['refMode', 'resStat'].forEach((id) => { const el = document.getElementById(id); el.addEventListener('input', id === 'refMode' ? renderRefModel : renderResult); el.addEventListener('change', id === 'refMode' ? renderRefModel : renderResult); });
-document.getElementById('colInput').addEventListener('input', renderCollections);
-document.getElementById('bisectTarget').addEventListener('input', renderCollections);
-document.getElementById('slotN').addEventListener('input', renderSlots);
-document.getElementById('retMax').addEventListener('input', renderRetry);
-document.getElementById('retFail').addEventListener('input', renderRetry);
-document.getElementById('genNInput').addEventListener('input', renderConcurrency);
-document.getElementById('semInput').addEventListener('input', renderConcurrency);
-document.getElementById('resId').addEventListener('input', renderResult);
-document.getElementById('resDur').addEventListener('input', renderResult);
-document.getElementById('ivPreset').addEventListener('change', renderIntervals);
-document.getElementById('ivPreset').addEventListener('input', renderIntervals);
+['ioName', 'ioScore', 'varMode'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', renderIO);
+  document.getElementById(id).addEventListener('change', renderIO);
+});
+['opA', 'opB'].forEach((id) => document.getElementById(id).addEventListener('input', renderOps));
+document.getElementById('roadScore').addEventListener('input', renderRoad);
+['fnFruit', 'fnCups'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', renderFn);
+  document.getElementById(id).addEventListener('change', renderFn);
+});
+['strWord', 'strStart', 'strStop'].forEach((id) => document.getElementById(id).addEventListener('input', renderDS));
 
-renderSyllabus();
-renderTypes();
-renderRefModel();
-renderCollections();
-renderSlots();
-renderRetry();
-renderConcurrency();
-renderResult();
-renderIntervals();
+renderIO();
+renderOps();
+renderDataTypes();
+renderRoad();
+renderLoop();
+renderFn();
+renderDS();
+renderOop();
+renderExc();
+renderEco();
