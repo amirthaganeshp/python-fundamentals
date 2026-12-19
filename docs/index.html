@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261218b">
+  <link rel="stylesheet" href="style.css?v=20261218c">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -106,12 +106,15 @@
           <p>Step item-by-item! Watch <code>continue</code> skip Broccoli and <code>break</code> stop at Cookie.</p>
         </div>
         <div class="seg-buttons">
-          <button type="button" class="seg-btn active" id="loopNext">▶ Next Belt Step</button>
-          <button type="button" class="seg-btn" id="loopSkip">Toggle Skip Broccoli</button>
-          <button type="button" class="seg-btn" id="loopReset">↺ Restart Belt</button>
+          <button type="button" class="seg-btn active" id="loopForBtn">for Loop (Conveyor)</button>
+          <button type="button" class="seg-btn" id="loopWhileBtn">while Loop (Battery)</button>
+          <button type="button" class="seg-btn" id="loopNext">▶ Next Step</button>
+          <button type="button" class="seg-btn active" id="loopSkip">Skip Broccoli: ON</button>
+          <button type="button" class="seg-btn" id="loopReset">↺ Restart</button>
         </div>
         <div id="loopSvg" class="svg-wrap"></div>
         <div id="loopNote" class="stage"></div>
+        <pre id="loopCode" class="term"></pre>
       </div>
     </section>
 
@@ -150,8 +153,15 @@
       <div id="strSvg" class="svg-wrap"></div>
       <div id="strNote" class="stage" style="margin-bottom:14px;"></div>
 
-      <h3 style="margin:0 0 8px;font-size:0.98rem;">Choose Your Toy Box (`List` vs `Tuple` vs `Dictionary` vs `Set` vs `Array`)</h3>
-      <div id="dsBoxSvg" class="svg-wrap"></div>
+      <div class="row-between" style="margin-bottom:8px;">
+        <h3 style="margin:0;font-size:0.98rem;">Choose Your Toy Box (<code>List</code> vs <code>Tuple</code> vs <code>Dictionary</code> vs <code>Set</code> vs <code>Array</code>) — Click One!</h3>
+        <div id="dsBoxTabs" class="seg-buttons" style="margin:0;"></div>
+      </div>
+      <div id="dsBoxGrid" class="card-grid" style="margin-bottom:10px;"></div>
+      <div id="dsBoxDetail" class="two-col">
+        <div id="dsBoxSvg" class="svg-wrap"></div>
+        <pre id="dsBoxCode" class="term" style="margin-top:0;"></pre>
+      </div>
     </section>
 
     <section id="chOop" class="section two-col">
@@ -207,6 +217,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/python-fundamentals" target="_blank" rel="noopener">python-fundamentals</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261218b" defer></script>
+  <script src="app.js?v=20261218c" defer></script>
 </body>
 </html>

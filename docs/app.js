@@ -193,35 +193,57 @@ function renderRoad() {
   document.getElementById('roadCode').textContent = `if score >= 90:\n    badge = "Gold Trophy A"   ${pathA ? '# <-- Took this road!' : ''}\nelif score >= 70:\n    badge = "Silver Star B"   ${pathB ? '# <-- Took this road!' : ''}\nelse:\n    badge = "Keep Practicing!" ${pathC ? '# <-- Took this road!' : ''}`;
 }
 
-// --- 3B. Loops: Conveyor Belt ---
+// --- 3B. Loops: Conveyor Belt (for vs while + Examples) ---
 const BELT = ['🍎 Apple', '🥦 Broccoli', '🍌 Banana', '🍪 Cookie', '🍇 Grapes'];
-let beltIdx = 0, skipBroccoli = true;
+let loopMode = 'for', beltIdx = 0, skipBroccoli = true, whileBat = 3;
 function renderLoop() {
-  const boxes = BELT.map((item, i) => {
-    const x = 14 + i * 82, active = i === beltIdx;
-    const isSkip = skipBroccoli && i === 1, isBreak = i === 3;
-    const stroke = active ? '#fbbf24' : isBreak ? '#f472b6' : isSkip ? 'var(--muted)' : 'var(--accent)';
-    return `<rect x="${x}" y="38" width="74" height="58" rx="8" fill="${active ? 'rgba(251,191,36,0.2)' : 'var(--surface-2)'}" stroke="${stroke}" stroke-width="${active ? 2.5 : 1.3}"/>
-      <text x="${x + 37}" y="64" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${item}</text>
-      <text x="${x + 37}" y="84" text-anchor="middle" fill="${isBreak ? '#f472b6' : 'var(--muted)'}" font-size="9">${isBreak ? 'break!' : isSkip ? 'continue' : 'keep'}</text>`;
-  }).join('');
-  const scanX = 51 + beltIdx * 82;
-  document.getElementById('loopSvg').innerHTML = `<svg viewBox="0 0 430 120">
-    <polygon points="${scanX - 7},14 ${scanX + 7},14 ${scanX},28" fill="#fbbf24"/>
-    <line x1="10" y1="104" x2="420" y2="104" stroke="var(--muted)" stroke-width="3" stroke-dasharray="8 5"/>
-    ${boxes}
-  </svg>`;
-  const cur = BELT[beltIdx];
-  const msg = beltIdx === 1 && skipBroccoli
-    ? `At <b>${cur}</b>: Hit <code>continue</code>! Conveyor skips straight to Banana.`
-    : beltIdx === 3
-      ? `At <b>${cur}</b>: Hit <code>break</code>! Emergency stop exits the loop before Grapes!`
-      : `Scanner picked up <b>${cur}</b> (Step ${beltIdx + 1} of 5).`;
-  document.getElementById('loopNote').innerHTML = msg;
+  document.getElementById('loopForBtn').classList.toggle('active', loopMode === 'for');
+  document.getElementById('loopWhileBtn').classList.toggle('active', loopMode === 'while');
+  const skipBtn = document.getElementById('loopSkip');
+  skipBtn.classList.toggle('active', skipBroccoli);
+  skipBtn.textContent = `Skip Broccoli: ${skipBroccoli ? 'ON' : 'OFF'}`;
+
+  if (loopMode === 'for') {
+    const boxes = BELT.map((item, i) => {
+      const x = 14 + i * 82, active = i === beltIdx;
+      const isSkip = skipBroccoli && i === 1, isBreak = i === 3;
+      const stroke = active ? '#fbbf24' : isBreak ? '#f472b6' : isSkip ? 'var(--muted)' : 'var(--accent)';
+      return `<rect x="${x}" y="38" width="74" height="58" rx="8" fill="${active ? 'rgba(251,191,36,0.2)' : 'var(--surface-2)'}" stroke="${stroke}" stroke-width="${active ? 2.5 : 1.3}"/>
+        <text x="${x + 37}" y="64" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${item}</text>
+        <text x="${x + 37}" y="84" text-anchor="middle" fill="${isBreak ? '#f472b6' : 'var(--muted)'}" font-size="9">${isBreak ? 'break!' : isSkip ? 'continue' : 'keep'}</text>`;
+    }).join('');
+    const scanX = 51 + beltIdx * 82;
+    document.getElementById('loopSvg').innerHTML = `<svg viewBox="0 0 430 120"><polygon points="${scanX - 7},14 ${scanX + 7},14 ${scanX},28" fill="#fbbf24"/><line x1="10" y1="104" x2="420" y2="104" stroke="var(--muted)" stroke-width="3" stroke-dasharray="8 5"/>${boxes}</svg>`;
+    const cur = BELT[beltIdx];
+    document.getElementById('loopNote').innerHTML = beltIdx === 1 && skipBroccoli
+      ? `At <b>${cur}</b>: Hit <code>continue</code>! Skips straight to Banana.`
+      : beltIdx === 3
+        ? `At <b>${cur}</b>: Hit <code>break</code>! Stops before Grapes.`
+        : `Scanner picked up <b>${cur}</b> (Step ${beltIdx + 1} of 5).`;
+    document.getElementById('loopCode').textContent = `snacks = ["Apple", "Broccoli", "Banana", "Cookie", "Grapes"]\nfor item in snacks:\n${skipBroccoli ? '    if item == "Broccoli": continue   # Skip!\n' : ''}    if item == "Cookie": break        # Stop!\n    print("Kept:", item)              # Now at: ${cur}`;
+  } else {
+    const bars = [3, 2, 1, 0].map((b, i) => {
+      const x = 22 + i * 98, on = b === whileBat;
+      return `<rect x="${x}" y="28" width="84" height="62" rx="8" fill="${on ? 'rgba(52,211,153,0.22)' : 'var(--surface-2)'}" stroke="${b === 0 ? '#f472b6' : on ? 'var(--accent-2)' : 'var(--border)'}" stroke-width="${on ? 2.4 : 1.2}"/>
+        <text x="${x + 42}" y="54" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="800">bat = ${b}</text>
+        <text x="${x + 42}" y="74" text-anchor="middle" fill="${b === 0 ? '#f472b6' : 'var(--accent-2)'}" font-size="9.5">${b > 0 ? 'Keep Going!' : 'False → Stop!'}</text>`;
+    }).join('');
+    document.getElementById('loopSvg').innerHTML = `<svg viewBox="0 0 430 112">${bars}</svg>`;
+    document.getElementById('loopNote').innerHTML = whileBat > 0
+      ? `<code>while battery > 0</code> is <b>True</b> (<code>battery=${whileBat}</code>) → Robot runs and drains 1 bar!`
+      : `<code>while battery > 0</code> became <b>False</b> (` + '`0 > 0`' + ` is False) → Loop exits cleanly!`;
+    document.getElementById('loopCode').textContent = `battery = 3\nwhile battery > 0:              # Currently battery=${whileBat}\n    print("Robot moving...")\n    battery -= 1                # Stops when battery hits 0!\nprint("Done!")`;
+  }
 }
-document.getElementById('loopNext').addEventListener('click', () => { beltIdx = beltIdx >= 3 ? 0 : beltIdx + 1; renderLoop(); });
+document.getElementById('loopForBtn').addEventListener('click', () => { loopMode = 'for'; renderLoop(); });
+document.getElementById('loopWhileBtn').addEventListener('click', () => { loopMode = 'while'; renderLoop(); });
+document.getElementById('loopNext').addEventListener('click', () => {
+  if (loopMode === 'for') beltIdx = beltIdx >= 3 ? 0 : beltIdx + 1;
+  else whileBat = whileBat <= 0 ? 3 : whileBat - 1;
+  renderLoop();
+});
 document.getElementById('loopSkip').addEventListener('click', () => { skipBroccoli = !skipBroccoli; renderLoop(); });
-document.getElementById('loopReset').addEventListener('click', () => { beltIdx = 0; renderLoop(); });
+document.getElementById('loopReset').addEventListener('click', () => { beltIdx = 0; whileBat = 3; renderLoop(); });
 
 // --- 4. Function Vending Machine (All 7 Function Types) ---
 const FN_TYPES = [
@@ -283,6 +305,62 @@ function renderFn() {
   document.getElementById('fnCode').textContent = code;
 }
 
+const TOY_BOXES = [
+  {
+    id: 'list', lbl: '1. List [ ]', sub: 'Shopping Cart (Editable)', ex: '["🍎", "🍌", "🍎"]', col: 'var(--accent)',
+    svg: `<rect x="14" y="18" width="400" height="86" rx="10" fill="rgba(56,189,248,0.1)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="214" y="42" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="800">🛒 List: Editable Numbered Slots</text>
+      <text x="214" y="68" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">[0]="🍎"   [1]="🍌"   [2]="🍎"  + .append("🍊")</text>
+      <text x="214" y="90" text-anchor="middle" fill="var(--muted)" font-size="10.5">Keeps order · Allows duplicates · Change anytime!</text>`,
+    code: 'cart = ["🍎", "🍌", "🍎"]\ncart.append("🍊")       # Add to end!\ncart[1] = "🍇"          # Swap slot 1!\nprint(cart)             # ["🍎", "🍇", "🍎", "🍊"]',
+  },
+  {
+    id: 'tuple', lbl: '2. Tuple ( )', sub: 'Locked Glass Box (Fixed)', ex: '(40.7, -74.0)', col: '#fbbf24',
+    svg: `<rect x="14" y="18" width="400" height="86" rx="10" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="214" y="42" text-anchor="middle" fill="#d97706" font-size="12.5" font-weight="800">🔒 Tuple: Padlocked Glass Case</text>
+      <text x="214" y="68" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">lat = 40.7    lon = -74.0   (Unpacked!)</text>
+      <text x="214" y="90" text-anchor="middle" fill="#f472b6" font-size="10.5">Trying home[0] = 50 raises TypeError — safe from accidental edits!</text>`,
+    code: 'home = (40.7, -74.0)\nlat, lon = home         # Unpack values cleanly\nprint(lat, lon)         # 40.7 -74.0\n# home[0] = 99          # TypeError! Locked forever.',
+  },
+  {
+    id: 'dict', lbl: '3. Dict {k:v}', sub: 'Labelled Lockers', ex: '{"Maya": 98}', col: 'var(--accent-2)',
+    svg: `<rect x="14" y="18" width="400" height="86" rx="10" fill="rgba(52,211,153,0.1)" stroke="var(--accent-2)" stroke-width="1.8"/>
+      <text x="214" y="42" text-anchor="middle" fill="var(--accent-2)" font-size="12.5" font-weight="800">📇 Dictionary: Instant Key → Value Lockers</text>
+      <text x="214" y="68" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Locker "Maya" → 98   |   Locker "Leo" → 91</text>
+      <text x="214" y="90" text-anchor="middle" fill="var(--muted)" font-size="10.5">Find answers instantly by name without scanning 1,000 items!</text>`,
+    code: 'scores = {"Maya": 98, "Leo": 91}\nscores["Ada"] = 95\nprint(scores["Maya"])        # 98\nprint(scores.get("Bob", 0))  # 0 (safe lookup!)',
+  },
+  {
+    id: 'set', lbl: '4. Set { }', sub: 'Magic No-Twins Bag', ex: '{"⭐", "🚀"}', col: '#f472b6',
+    svg: `<rect x="14" y="18" width="400" height="86" rx="10" fill="rgba(244,114,182,0.1)" stroke="#f472b6" stroke-width="1.8"/>
+      <text x="214" y="42" text-anchor="middle" fill="#f472b6" font-size="12.5" font-weight="800">✨ Set: Magic Bag Rejecting Duplicates</text>
+      <text x="214" y="68" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">In: {"⭐", "🚀", "⭐"}  ──▶  Kept: {"⭐", "🚀"}</text>
+      <text x="214" y="90" text-anchor="middle" fill="var(--muted)" font-size="10.5">Union (|), Shared (&amp;), Difference (-) in O(1) speed!</text>`,
+    code: 'bag1 = {"⭐", "🚀", "⭐"}   # Twin ⭐ removed automatically!\nbag2 = {"🚀", "🐱"}\nprint(bag1 & bag2)         # Shared: {"🚀"}\nprint(bag1 | bag2)         # Combined: {"⭐", "🚀", "🐱"}',
+  },
+  {
+    id: 'arr', lbl: '5. Array ("i")', sub: 'Packed Identical Cans', ex: 'array("i", [1,2,3])', col: '#a78bfa',
+    svg: `<rect x="14" y="18" width="400" height="86" rx="10" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" stroke-width="1.8"/>
+      <text x="214" y="42" text-anchor="middle" fill="#a78bfa" font-size="12.5" font-weight="800">🥫 Array: Tightly Packed Same-Type Numbers</text>
+      <text x="214" y="68" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">[10 | 20 | 30 | 40]  (Pure C-ints, ~3× smaller RAM!)</text>
+      <text x="214" y="90" text-anchor="middle" fill="var(--muted)" font-size="10.5">Use array.array or NumPy ndarray when storing huge numeric lists!</text>`,
+    code: 'from array import array\nnums = array("i", [10, 20, 30])\nnums.append(40)\nprint(list(nums))          # [10, 20, 30, 40]',
+  },
+];
+let activeToy = 'list';
+
+function renderToyBoxes() {
+  document.getElementById('dsBoxTabs').innerHTML = TOY_BOXES.map((b) => `<button type="button" class="seg-btn ${b.id === activeToy ? 'active' : ''}" data-id="${b.id}">${b.lbl}</button>`).join('');
+  document.getElementById('dsBoxTabs').querySelectorAll('.seg-btn').forEach((btn) => btn.addEventListener('click', () => { activeToy = btn.dataset.id; renderToyBoxes(); }));
+
+  document.getElementById('dsBoxGrid').innerHTML = TOY_BOXES.map((b) => `<button type="button" class="card ${b.id === activeToy ? 'active' : ''}" data-id="${b.id}"><strong>${b.lbl}</strong><code>${b.ex}</code><span>${b.sub}</span></button>`).join('');
+  document.getElementById('dsBoxGrid').querySelectorAll('button.card').forEach((card) => card.addEventListener('click', () => { activeToy = card.dataset.id; renderToyBoxes(); }));
+
+  const cur = TOY_BOXES.find((b) => b.id === activeToy);
+  document.getElementById('dsBoxSvg').innerHTML = `<svg viewBox="0 0 430 120">${cur.svg}</svg>`;
+  document.getElementById('dsBoxCode').textContent = cur.code;
+}
+
 // --- 5. String Index Train + 5 Toy Box Containers ---
 function renderDS() {
   const word = (document.getElementById('strWord').value || 'PYTHON').toUpperCase().slice(0, 8);
@@ -302,21 +380,7 @@ function renderDS() {
   }).join('');
   document.getElementById('strSvg').innerHTML = `<svg viewBox="0 0 880 104">${cars}</svg>`;
   document.getElementById('strNote').innerHTML = `<code>"${word}"[${start}:${stop}]</code> → <strong>"${word.slice(start, stop)}"</strong> (Starts at car <code>${start}</code> and stops right BEFORE car <code>${stop}</code>!)`;
-
-  const boxes = [
-    ['1. List [ ]', 'Shopping Cart (Editable)', '["🍎", "🍌", "🍎"]', 'var(--accent)'],
-    ['2. Tuple ( )', 'Locked Glass Box (Fixed)', '(40.7, -74.0)', '#fbbf24'],
-    ['3. Dict {k:v}', 'Labelled Lockers', '{"Maya": 98}', 'var(--accent-2)'],
-    ['4. Set { }', 'Magic No-Twins Bag', '{"⭐", "🚀"}', '#f472b6'],
-    ['5. Array ("i")', 'Tightly Packed Same Cans', 'array("i", [1,2,3])', '#a78bfa'],
-  ].map(([t, sub, ex, col], i) => {
-    const x = 10 + i * 174;
-    return `<rect x="${x}" y="8" width="164" height="92" rx="10" fill="var(--surface-2)" stroke="${col}" stroke-width="1.6"/>
-      <text x="${x + 82}" y="32" text-anchor="middle" fill="${col}" font-size="12" font-weight="800">${t}</text>
-      <text x="${x + 82}" y="54" text-anchor="middle" fill="var(--muted)" font-size="10">${sub}</text>
-      <text x="${x + 82}" y="78" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${ex}</text>`;
-  }).join('');
-  document.getElementById('dsBoxSvg').innerHTML = `<svg viewBox="0 0 880 108">${boxes}</svg>`;
+  renderToyBoxes();
 }
 
 // --- 6A & 6B. OOP Cookie Factory & Safety Net ---

@@ -33,6 +33,9 @@ select, input[type="text"], input[type="number"], input[type="range"] { backgrou
 @media (max-width: 880px) { .two-col { grid-template-columns: 1fr; } }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 10px; }
 .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 12.8px; }
+button.card { text-align: left; color: inherit; font-family: inherit; cursor: pointer; transition: border-color 0.15s ease, transform 0.12s ease; }
+button.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+button.card.active { border-color: var(--accent); border-width: 2px; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
 a.card { display: block; color: inherit; text-decoration: none; transition: border-color 0.15s ease, transform 0.12s ease; }
 a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card strong { color: var(--accent); display: block; margin-bottom: 3px; font-size: 13.5px; }

@@ -4,8 +4,6 @@
 
 ## 1. Conditional Statements: Traffic Lights & Forked Roads
 
-Python checks a question and drives down the **first green road**!
-
 ```mermaid
 flowchart TD
   S["Start: score = 85"] --> C1{"if score >= 90?"}
@@ -15,43 +13,81 @@ flowchart TD
   C2 -- "No" --> C["else: Print 'Keep Practicing!'"]
 ```
 
-### All 6 Conditional Forms Explained Simply
-1. **`if`:** Do this extra step *only if* true (`if raining: take_umbrella()`).
-2. **`if - else`:** Two-way fork (`if age >= 18: "Adult" else: "Kid"`).
-3. **`if - elif - else`:** Multi-lane highway (`A` / `B` / `C` grades).
-4. **Nested `if`:** A question *inside* another question (`if logged_in: if is_admin: ...`).
-5. **Ternary (1-line shortcut):** `snack = "Ice Cream" if hot else "Cocoa"`.
-6. **`match - case` (Python 3.10+):** Clean command router:
+### All 6 Conditional Forms (With Runnable Code)
 ```python
+# 1, 2, 3. if / elif / else (Multi-lane road)
+score = 85
+if score >= 90:
+    badge = "Gold Trophy A"
+elif score >= 70:
+    badge = "Silver Star B"
+else:
+    badge = "Keep Practicing!"
+print(badge)  # Output: Silver Star B
+
+# 4. Nested if (Question inside a question)
+has_key, battery_ok = True, True
+if has_key:
+    if battery_ok:
+        print("Door unlocked!")
+
+# 5. Ternary Expression (One-line if/else)
+weather = "hot"
+snack = "Ice Cream" if weather == "hot" else "Hot Cocoa"
+print(snack)  # Output: Ice Cream
+
+# 6. match - case (Python 3.10+ command router)
 command = "jump"
 match command:
     case "jump":
-        action = "Character leaps!"
+        print("Character leaps!")   # Output: Character leaps!
     case "duck":
-        action = "Character slides!"
+        print("Character slides!")
     case _:
-        action = "Stand still"
+        print("Stand still")
 ```
 
 ---
 
-## 2. Loops: Factory Conveyor Belts (`for` & `while`)
+## 2. Loops: Factory Conveyor Belts (`for`, `while`, `break`, `continue`, `for-else`)
 
-Instead of copy-pasting `print(...)` 100 times, use a loop!
-- **`for` loop:** You know **every item on the belt** (`for fruit in ["🍎", "🍌", "🍇"]:`).
-- **`while` loop:** Keep going **until a rule stops being true** (`while battery > 0:`).
-
-### Loop Steering Buttons (`break`, `continue`, `pass`, `else`)
-- **`break`:** Hit the **EMERGENCY STOP** button — exit the whole loop right now!
-- **`continue`:** **Skip just this one item** and jump to the next item on the belt.
-- **`pass`:** **Empty sticky note** — "I'll write code here later, don't crash!"
-- **`for ... else`:** Runs *only* if the conveyor belt finished without anyone pressing `break`!
-
+### A. `for` Loop (When you know every item on the belt)
 ```python
-snacks = ["apple", "broccoli", "cookie"]
+snacks = ["Apple", "Broccoli", "Banana", "Cookie", "Grapes"]
+kept = []
+
 for item in snacks:
-    if item == "broccoli":
-        continue          # Skip broccoli, keep going!
-    if item == "cookie":
-        break             # Found cookie — stop searching!
+    if item == "Broccoli":
+        continue       # Skip Broccoli and jump to Banana!
+    if item == "Cookie":
+        print("Found Cookie -> STOP!")
+        break          # Exit loop immediately before Grapes!
+    kept.append(item)
+
+print("Kept:", kept)   # Output: Kept: ['Apple', 'Banana']
+```
+
+### B. `while` Loop (Keep running until condition turns False)
+```python
+battery = 3
+while battery > 0:
+    print(f"Robot running (battery={battery})")
+    battery -= 1       # Always change the condition so it doesn't loop forever!
+print("Out of battery!")
+```
+
+### C. Nested Loops & `for ... else`
+```python
+# Nested loop: 2 rows x 3 seats
+for row in ["A", "B"]:
+    for seat in [1, 2, 3]:
+        print(f"{row}{seat}", end=" ")
+# Output: A1 A2 A3 B1 B2 B3
+
+# for ... else: `else:` runs ONLY if loop finished WITHOUT hitting `break`!
+for num in [2, 4, 6]:
+    if num == 5:
+        break
+else:
+    print("5 was never found!")  # Runs because break never happened!
 ```

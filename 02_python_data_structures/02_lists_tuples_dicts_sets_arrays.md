@@ -1,32 +1,45 @@
-# 2.2 · Lists, Tuples, Dictionaries, Sets & Arrays (The 5 Toy Boxes!)
+# 2.2 · Lists, Tuples, Dictionaries, Sets & Arrays (With Examples!)
 
-| Container | Visual Picture | Syntax | Can I Edit It? | Duplicates Allowed? | When to Pick It |
+| Container | Visual Picture | Syntax | Editable? | Duplicates? | Best When |
 |---|---|---|---|---|---|
-| **1. List** | 🛒 **Open shopping cart** | `["🍎", "🍌", "🍎"]` | **Yes** (add/remove/sort) | Yes | Order matters and items will change |
-| **2. Tuple** | 🔒 **Locked glass display case** | `(37.7, -122.4)` | **No** (locked safe!) | Yes | Coordinates, RGB colors, multi-returns |
-| **3. Dictionary** | 📇 **Labelled lockers (`key → value`)** | `{"Ada": 95, "Leo": 88}` | **Yes** | Keys: **No** | Instant lookup by name instead of slot # |
-| **4. Set** | ✨ **Magic bag rejecting twins** | `{"py", "sql"}` | `set`: **Yes**<br>`frozenset`: No | **No!** (auto-dedups) | Removing duplicates & comparing groups |
-| **5. Array** | 🥫 **Tightly packed identical cans** | `array("i", [1, 2, 3])` | **Yes** | Yes | Millions of *same-type* numbers cleanly |
+| **1. List** | 🛒 **Shopping cart** | `["🍎", "🍌", "🍎"]` | **Yes** | Yes | Order matters & items change |
+| **2. Tuple** | 🔒 **Locked glass box** | `(40.7, -74.0)` | **No** | Yes | Coordinates / fixed records |
+| **3. Dictionary** | 📇 **Labelled lockers** | `{"Maya": 98}` | **Yes** | Keys: **No** | Instant lookup by name |
+| **4. Set** | ✨ **Magic no-twins bag** | `{"⭐", "🚀"}` | `set`: Yes | **No!** | Removing duplicates & comparing |
+| **5. Array** | 🥫 **Packed identical cans** | `array("i", [1, 2])` | **Yes** | Yes | Millions of same-type numbers |
+
+---
+
+### Full Working Examples
 
 ```python
 from array import array
 
-# 1. List: change anytime
+# 1. LIST (Editable Shopping Cart)
 cart = ["milk", "bread"]
 cart.append("eggs")
+cart[0] = "oat milk"
+print(cart)                    # Output: ['oat milk', 'bread', 'eggs']
 
-# 2. Tuple: locked coordinates
+# 2. TUPLE (Locked Glass Box)
 home = (40.7, -74.0)
+lat, lon = home                # Unpack cleanly!
+# home[0] = 50.0               # TypeError! Locked forever.
 
-# 3. Dictionary: find score by student name instantly
+# 3. DICTIONARY (Labelled Lockers)
 scores = {"Maya": 98, "Leo": 91}
-maya_score = scores.get("Maya", 0)
+scores["Ada"] = 95
+print(scores.get("Bob", 0))    # Output: 0 (safe default without crash!)
 
-# 4. Set: remove duplicate stickers + compare collections
-my_stickers = {"⭐", "🚀", "⭐"}      # Automatically {"⭐", "🚀"}
-friend = {"🚀", "🐱"}
-shared = my_stickers & friend          # {"🚀"}
+# 4. SET (Magic No-Twins Bag)
+bag1 = {"⭐", "🚀", "⭐"}        # Duplicate ⭐ disappears automatically!
+bag2 = {"🚀", "🐱"}
+print(bag1 | bag2)             # Union (all unique): {'⭐', '🚀', '🐱'}
+print(bag1 & bag2)             # Shared: {'🚀'}
+print(bag1 - bag2)             # Only in bag1: {'⭐'}
 
-# 5. Array: tiny memory footprint for pure integers
+# 5. ARRAY (Compact Identical Type Cans)
 nums = array("i", [10, 20, 30])
+nums.append(40)
+print(list(nums))              # Output: [10, 20, 30, 40]
 ```
